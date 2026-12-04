@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sergi — Fotoğraf Portfolyosu · Demo 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121110; --fg:#f2efe9; --mute:rgba(242,239,233,.5); --line:rgba(242,239,233,.14);
+  --ease:cubic-bezier(.77,0,.175,1); --out:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(18px,3vw,44px);
+  --serif:'Instrument Serif',Georgia,serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:'Inter Tight',system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+
+/* ortam ışığı */
+.ambient{position:fixed;inset:-10%;z-index:0;pointer-events:none}
+.ambient div{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(70px) saturate(1.3);opacity:0;transition:opacity 1.4s ease;transform:scale(1.1)}
+.ambient div.on{opacity:.32}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 30%,rgba(18,17,16,.85) 100%)}
+
+/* üst */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad)}
+.logo{font-family:var(--serif);font-size:26px;line-height:1}
+.logo i{color:var(--mute)}
+.top__mid{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:40px;position:relative}
+.top__mid button{position:relative;z-index:1;padding:8px 18px;border-radius:40px;transition:color .4s}
+.top__mid .pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:40px;background:var(--fg);transition:transform .6s var(--out),width .6s var(--out)}
+.top__mid button.on{color:var(--bg)}
+.top__right{display:flex;gap:26px}
+.top__right button:hover{color:var(--mute)}
+@media(max-width:700px){.top__right{gap:14px}.top{flex-wrap:wrap;row-gap:12px}.top__mid{order:3;margin:0 auto}}
+
+/* ---------- şerit ---------- */
+.stage{position:fixed;inset:0;z-index:2;display:flex;align-items:center;cursor:grab;touch-action:pan-y;padding-bottom:clamp(60px,14vh,160px)}
+.stage.drag{cursor:grabbing}
+.track{display:flex;gap:var(--gap);will-change:transform;padding-left:calc(50vw - var(--cw)/2);--cw:min(26vw,380px,42vh);--gap:clamp(20px,4vw,70px)}
+.card{flex:0 0 var(--cw);position:relative;will-change:transform;transition:opacity .8s}
+.card__frame{aspect-ratio:3/4.2;overflow:hidden;position:relative;transform:translateY(110vh);transition:transform 1.6s var(--out);transition-delay:calc(var(--i)*.08s + .2s);border-radius:2px}
+body.ready .card__frame{transform:none}
+.card__frame img{position:absolute;top:0;left:-15%;width:130%;max-width:none;will-change:transform;transition:filter .6s}
+.card__num{position:absolute;top:-28px;left:0;opacity:.6}
+.card__open{position:absolute;inset:auto 0 0 0;padding:14px;display:flex;justify-content:space-between;background:linear-gradient(transparent,rgba(0,0,0,.55));opacity:0;transform:translateY(10px);transition:all .5s var(--out)}
+.card:hover .card__open{opacity:1;transform:none}
+.card:hover img{filter:brightness(1.1)}
+.card.dim{opacity:.35}
+@media(max-width:700px){.track{--cw:min(68vw,42vh)}}
+
+/* altta başlık */
+.hud{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 var(--pad) 26px;pointer-events:none}
+.hud__title{position:relative;height:clamp(64px,10vw,150px);overflow:hidden;text-align:center;margin-bottom:18px}
+.hud__title h2{position:absolute;left:0;right:0;bottom:0;font-family:var(--serif);font-weight:400;font-size:clamp(56px,9.2vw,140px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.hud__title .c{display:inline-block;transform:translateY(105%);transition:transform 1s var(--out);transition-delay:calc(var(--i)*25ms)}
+.hud__title h2.in .c{transform:none}
+.hud__title h2.out .c{transform:translateY(-105%);transition-duration:.7s;transition-timing-function:var(--ease)}
+.hud__title h2 em{font-style:italic}
+.hud__row{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.ticks{flex:1;display:flex;gap:6px;justify-content:center;align-items:flex-end;height:22px;max-width:420px;margin:0 auto}
+.ticks i{width:1px;height:8px;background:var(--mute);transition:height .5s var(--out),background .5s}
+.ticks i.on{height:22px;background:var(--fg)}
+.hint{position:fixed;left:50%;top:96px;transform:translateX(-50%);z-index:3;transition:opacity .8s;pointer-events:none;white-space:nowrap}
+.hint.off{opacity:0}
+@media(max-width:700px){.hint{display:none}}
+
+/* imleç */
+.cur{position:fixed;left:0;top:0;z-index:300;pointer-events:none;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(242,239,233,.92);color:var(--bg);transform:scale(.12);transition:transform .5s var(--out),background .4s}
+.cur span{opacity:0;transition:opacity .3s}
+.cur.big{transform:scale(1)}
+.cur.big span{opacity:1}
+.cur.press{transform:scale(.8)}
+@media(hover:none){.cur{display:none}}
+
+/* ---------- indeks görünümü ---------- */
+.index{position:fixed;inset:0;z-index:10;overflow-y:auto;padding:110px var(--pad) 140px;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+body.view-index .index{opacity:1;visibility:visible;transition:opacity .6s}
+body.view-index .stage,body.view-index .hud,body.view-index .hint{opacity:0;pointer-events:none}
+.stage,.hud{transition:opacity .6s}
+.irow{display:grid;grid-template-columns:minmax(160px,1fr) 3fr;gap:24px;padding:26px 0;border-top:1px solid var(--line);align-items:center}
+.irow h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,54px);line-height:1}
+.irow h3 small{display:block;margin-top:8px}
+.thumbs{display:flex;gap:10px;overflow:hidden}
+.thumbs button{flex:0 0 auto;width:clamp(70px,9vw,130px);aspect-ratio:3/4;overflow:hidden;transform:translateY(30px) scale(.9);opacity:0;transition:transform .9s var(--out),opacity .6s,filter .4s;transition-delay:calc(var(--d)*1s)}
+body.view-index .thumbs button{transform:none;opacity:1}
+.index:hover .thumbs button{filter:grayscale(1) brightness(.6)}
+.index .thumbs button:hover{filter:none}
+@media(max-width:700px){.irow{grid-template-columns:1fr}}
+
+/* ---------- FLIP kopyası ---------- */
+.flip{position:fixed;z-index:200;overflow:hidden;pointer-events:none;transition:all 1s var(--ease)}
+.flip img{position:absolute;inset:0}
+
+/* ---------- proje ---------- */
+.det{position:fixed;inset:0;z-index:150;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;user-select:text;-webkit-user-select:text}
+.det.open{visibility:visible;opacity:1}
+.det.closing{opacity:0;transform:scale(.97);transition:opacity .6s,transform .8s var(--out)}
+.det__x{position:fixed;top:20px;right:var(--pad);z-index:5;width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;background:rgba(18,17,16,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .6s var(--out),background .4s}
+.det__x:hover{transform:rotate(90deg);background:var(--fg);color:var(--bg)}
+.det__x::before{content:"✕";font-size:16px}
+.det__hero{height:100vh;height:100svh;position:relative;overflow:hidden}
+.det__hero img{position:absolute;inset:0}
+.det__hero .hi{opacity:0;transition:opacity .8s}
+.det__hero .hi.ok{opacity:1}
+.det__hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.65))}
+.det__ttl{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(30px,6vh,60px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.det__ttl h1{font-family:var(--serif);font-weight:400;font-size:clamp(64px,12vw,200px);line-height:.85;letter-spacing:-.02em;overflow:hidden;padding-bottom:.06em}
+.det__ttl h1 .c{display:inline-block;transform:translateY(105%);transition:transform 1.2s var(--out);transition-delay:calc(var(--i)*35ms + .15s)}
+.det.show .det__ttl h1 .c{transform:none}
+.det__ttl .mono{text-align:right;line-height:1.9;opacity:0;transition:opacity 1s .6s}
+.det.show .det__ttl .mono{opacity:1}
+.det__intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);padding:clamp(80px,11vw,150px) var(--pad);max-width:1400px;margin:0 auto}
+.det__intro .lead{font-family:var(--serif);font-size:clamp(30px,3.4vw,52px);line-height:1.1}
+.det__intro .lead em{font-style:italic;color:var(--mute)}
+.det__intro p.t{font-size:16px;line-height:1.8;color:rgba(242,239,233,.75)}
+.det__intro dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.det__intro dt{color:var(--mute)}
+.det__intro dd{font-size:14px}
+.det__list{display:flex;flex-direction:column;gap:clamp(80px,12vw,180px);padding:0 var(--pad)}
+.shot{width:min(64vw,1000px);cursor:zoom-in}
+.shot:nth-child(odd){align-self:flex-start;margin-left:6vw}
+.shot:nth-child(even){align-self:flex-end;margin-right:6vw;width:min(44vw,640px)}
+.shot:nth-child(3n){align-self:center;width:min(80vw,1300px);margin:0}
+.shot__f{overflow:hidden;will-change:transform}
+.shot__f img{height:auto;aspect-ratio:auto;will-change:transform}
+.shot figcaption{display:flex;justify-content:space-between;margin-top:14px;color:var(--mute)}
+@media(max-width:700px){.det__intro{grid-template-columns:1fr}.shot,.shot:nth-child(n){width:100%;margin:0}}
+.det__next{margin-top:clamp(120px,15vw,220px);height:80vh;position:relative;display:grid;place-items:center;text-align:center;cursor:pointer;overflow:hidden}
+.det__next img{position:absolute;inset:0;filter:brightness(.4) grayscale(.4);transform:scale(1.1);transition:transform 1.6s var(--out),filter .8s}
+.det__next:hover img{transform:scale(1);filter:brightness(.55)}
+.det__next div{position:relative}
+.det__next h3{font-family:var(--serif);font-weight:400;font-size:clamp(60px,11vw,180px);line-height:.9;margin-top:16px}
+.det__next h3 em{font-style:italic}
+
+/* ---------- hakkında paneli ---------- */
+.about{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);z-index:170;background:var(--fg);color:var(--bg);padding:100px clamp(24px,4vw,50px) 40px;overflow-y:auto;
+  transform:translateX(100%);transition:transform 1s var(--ease);user-select:text;-webkit-user-select:text}
+body.about-open .about{transform:none}
+.scrim{position:fixed;inset:0;z-index:165;background:rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .8s,visibility 0s .8s}
+body.about-open .scrim{opacity:1;visibility:visible;transition:opacity .8s}
+.about h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,5vw,70px);line-height:.95}
+.about h2 em{font-style:italic}
+.about p{font-size:16px;line-height:1.75;margin-top:26px;color:#3a3733}
+.about .ph{aspect-ratio:16/10;overflow:hidden;margin-top:34px}
+.about ul{list-style:none;margin-top:34px;border-top:1px solid rgba(0,0,0,.15)}
+.about li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.15);font-size:15px}
+.about li a:hover{font-style:italic}
+.about__x{position:absolute;top:28px;right:clamp(24px,4vw,50px)}
+.about > *{opacity:0;transform:translateX(40px);transition:opacity .8s,transform 1s var(--out)}
+body.about-open .about > *{opacity:1;transform:none;transition-delay:.4s}
+
+/* ---------- ışık kutusu ---------- */
+.lb{position:fixed;inset:0;z-index:250;background:rgba(10,10,9,.97);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.lb.open{opacity:1;visibility:visible;transition:opacity .4s}
+.lb img{width:auto;height:auto;max-width:90vw;max-height:86vh;object-fit:contain;opacity:0;transform:scale(.96);transition:opacity .4s,transform .7s var(--out)}
+.lb img.ok{opacity:1;transform:none}
+.lb .mono{position:absolute;bottom:22px;left:50%;transform:translateX(-50%)}
+.lb button{position:absolute;padding:20px}
+.lb .p{left:0;top:50%;transform:translateY(-50%)}.lb .n{right:0;top:50%;transform:translateY(-50%)}.lb .x{top:10px;right:10px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<div class="ambient" id="ambient"><div></div><div></div></div>
+<div class="vignette"></div>
+
+<header class="top">
+  <a href="#" class="logo" id="logo">Ad Soyad <i>— Sergi</i></a>
+  <div class="top__mid mono" id="views"><span class="pill"></span><button class="on" data-v="strip">Şerit</button><button data-v="index">İndeks</button></div>
+  <div class="top__right mono"><button id="aboutBtn">Hakkında</button><a href="mailto:merhaba@adsoyad.com">İletişim</a></div>
+</header>
+
+<div class="stage" id="stage"><div class="track" id="track"></div></div>
+<div class="hint mono" id="hint">← Sürükle · Kaydır →</div>
+
+<div class="hud">
+  <div class="hud__title" id="hudTitle"></div>
+  <div class="hud__row mono"><span id="hudNum">01 / 06</span><div class="ticks" id="ticks"></div><span id="hudCat">Manzara · 2025</span></div>
+</div>
+
+<div class="index" id="index"></div>
+
+<div class="cur mono" id="cur"><span>Sürükle</span></div>
+
+<article class="det" id="det" aria-hidden="true">
+  <button class="det__x" id="detX" aria-label="Kapat"></button>
+  <div id="detInner"></div>
+</article>
+
+<div class="scrim" id="scrim"></div>
+<aside class="about" id="about">
+  <button class="about__x mono" id="aboutX">Kapat ✕</button>
+  <span class="mono">Hakkında</span>
+  <h2 style="margin-top:18px">Kadrajın dışında kalanı da <em>düşünerek</em> çekiyorum.</h2>
+  <p>Ankara’da yaşayan amatör bir fotoğrafçıyım. Manzara, şehir ve portre üzerine seriler halinde çalışıyorum; her seri bir yere, bir saate ya da bir insana duyduğum meraktan doğuyor.</p>
+  <div class="ph"><img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=1100&q=80" alt="Fotoğraf makinesi"></div>
+  <ul class="mono">
+    <li><span>E-posta</span><a href="mailto:merhaba@adsoyad.com">merhaba@adsoyad.com</a></li>
+    <li><span>Instagram</span><a href="#">@adsoyad</a></li>
+    <li><span>Ekipman</span><span>Fujifilm X-T4 · X100V</span></li>
+    <li><span>Sergiler</span><span>Karma Sergi, Ankara 2025</span></li>
+  </ul>
+</aside>
+
+<div class="lb" id="lb"><img alt=""><button class="p mono">← Önceki</button><button class="n mono">Sonraki →</button><button class="x mono">Kapat ✕</button><span class="mono" id="lbC"></span></div>
+
+<script>
+const U=(id,w=1600)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+const P=[
+ {slug:'sisli-sabahlar',t:'Sisli Sabahlar',tt:'Sisli <em>Sabahlar</em>',cat:'Manzara',y:'2025',loc:'Rize, Ayder Yaylası',gear:'X-T4 · 16–55mm',n:'42 kare',
+  lead:'Güneş doğmadan önceki o kısa <em>mavi saat.</em>',
+  text:'Üç sabah boyunca aynı sırtta bekledim. Sis her gün başka bir saatte dağıldı; bu seri biraz da o bekleyişin kendisi hakkında. Kompozisyonda insan izi bırakmadan yalnızca katmanlar ve tonlarla çalıştım.',
+  img:['1470071459604-3b5ec3a7fe05','1426604966848-d7adac402bff','1441974231531-c6227db76b6e','1501785888041-af3ef285b470','1494500764479-0c8f2919a3d8']},
+ {slug:'sehir-isiklari',t:'Şehir Işıkları',tt:'Şehir <em>Işıkları</em>',cat:'Şehir',y:'2024',loc:'Dört şehir, tek gece',gear:'X-T4 · 56mm f/1.2',n:'36 kare',
+  lead:'Gün bittiğinde şehir <em>ikinci bir kimliğe</em> bürünüyor.',
+  text:'Tripod, uzun pozlama ve sabır. Işığın ritmini yakalamak için aynı kavşakta saatlerce durdum. Renkleri bilerek doygun bıraktım; gece, gündüzün gri bir kopyası değil.',
+  img:['1477959858617-67f85cf4f1df','1514565131-fce0801e5785','1480714378408-67cf0d13bc1b','1449824913935-59a10b8d2000','1513635269975-59663e0ac1ad']},
+ {slug:'yuzler',t:'Yüzler',tt:'<em>Yüzler</em>',cat:'Portre',y:'2025',loc:'Ankara, stüdyo & sokak',gear:'X-T4 · 56mm f/1.2',n:'28 kare',
+  lead:'Bir yüzde en çok söyleyen şey, <em>poz vermeyi bıraktığı</em> andır.',
+  text:'Tanımadığım insanlarla on dakikalık sohbetlerden doğan bir portre serisi. Tek ışık, doğal pencere ve sade fonlar. Rötuşu minimumda tuttum.',
+  img:['1534528741775-53994a69daeb','1529626455594-4ff0802cfb7e','1507003211169-0a1dd7228f2d','1531746020798-e6953c6e8e04','1517841905240-472988babdf9','1544005313-94ddf0286df2']},
+ {slug:'zirveler',t:'Zirveler',tt:'<em>Zirveler</em>',cat:'Doğa',y:'2024',loc:'Kaçkarlar & Alpler',gear:'X-T4 · 10–24mm',n:'51 kare',
+  lead:'Yükseldikçe kadraj <em>sadeleşiyor.</em>',
+  text:'Altın saatleri kovaladığım bir yürüyüş serisi. Ağır ekipman yerine tek gövde, iki lens. Yıldızlı gece kareleri 20 saniyelik pozlamalarla çekildi.',
+  img:['1506905925346-21bda4d32df4','1493246507139-91e8fad9978e','1519681393784-d120267933ba','1500530855697-b586d89ba3ee','1447752875215-b2761acb3c5d']},
+ {slug:'kiyi-cizgisi',t:'Kıyı Çizgisi',tt:'Kıyı <em>Çizgisi</em>',cat:'Manzara',y:'2023',loc:'Ege kıyıları',gear:'X-T4 · ND1000',n:'33 kare',
+  lead:'Denizle karanın buluştuğu <em>ince çizgi.</em>',
+  text:'ND filtrelerle suyu ipek gibi yumuşatıp kayaları keskin bıraktım. Seri, sabah ve akşam aynı noktadan çekilen karelerin karşılaştırmasıyla kuruldu.',
+  img:['1500534314209-a25ddb2bd429','1511300636408-a63a89df3482','1475924156734-496f6cac6ec1','1495954484750-af469f2f9be5','1433086966358-54859d0ed716']},
+ {slug:'yolda',t:'Yolda',tt:'<em>Yolda</em>',cat:'Seyahat',y:'2026',loc:'Kapadokya → Paris',gear:'X100V',n:'60 kare',
+  lead:'Varış noktasından çok <em>aradaki yol.</em>',
+  text:'Tek sabit lensli küçük bir makineyle tutulan bir yol günlüğü. Planlanmış kareler yerine anı kaydetmeye çalıştım; seri kronolojik akıyor.',
+  img:['1469474968028-56623f02e42e','1504280390367-361c6d9f38f4','1532274402911-5a369e4c4bb5','1502602898657-3e91760cbb34','1465146344425-f00d5f5c8f07','1472214103451-9374bd1c798e']}
+];
+const pad=n=>String(n).padStart(2,'0');
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+// HTML içindeki metni harf harf böl (em gibi etiketleri koruyarak)
+function splitHTML(html){const d=document.createElement('div');d.innerHTML=html;let i=0;
+  const walk=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(ch=>{if(ch===' '){f.appendChild(document.createTextNode(' '));return}const s=document.createElement('span');s.className='c';s.style.setProperty('--i',i++);s.textContent=ch;f.appendChild(s)});c.replaceWith(f)}else walk(c)});
+  walk(d);return d.innerHTML}
+
+/* ---------- kartlar ---------- */
+const track=$('#track'), stage=$('#stage');
+P.forEach((p,i)=>{
+  const c=document.createElement('div'); c.className='card'; c.style.setProperty('--i',i); c.dataset.i=i;
+  c.innerHTML=`<span class="card__num mono">${pad(i+1)} — ${p.cat}</span><div class="card__frame"><img src="${U(p.img[0],1200)}" alt="${p.t}" draggable="false"><div class="card__open mono"><span>Projeyi aç</span><span>${p.n}</span></div></div>`;
+  track.appendChild(c);
+});
+const cards=$$('.card',track);
+$('#ticks').innerHTML=P.map(()=>'<i></i>').join('');
+const ticks=$$('#ticks i');
+
+/* ---------- ortam ışığı + başlık ---------- */
+const amb=$$('#ambient div'); let ambK=0;
+const hudT=$('#hudTitle');
+let active=-1;
+function setActive(i){
+  if(i===active) return; active=i; const p=P[i];
+  // başlık
+  const old=$('h2',hudT); if(old){old.classList.remove('in');old.classList.add('out');setTimeout(()=>old.remove(),800)}
+  const h=document.createElement('h2'); h.innerHTML=splitHTML(p.tt); hudT.appendChild(h);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.add('in')));
+  $('#hudNum').textContent=`${pad(i+1)} / ${pad(P.length)}`; $('#hudCat').textContent=`${p.cat} · ${p.y}`;
+  ticks.forEach((t,k)=>t.classList.toggle('on',k===i));
+  cards.forEach((c,k)=>c.classList.toggle('dim',k!==i));
+  // ortam
+  amb[ambK].classList.remove('on'); ambK^=1; amb[ambK].style.backgroundImage=`url(${U(p.img[0],300)})`; amb[ambK].classList.add('on');
+}
+
+/* ---------- sürükleme / tekerlek fiziği ---------- */
+let target=0, curX=0, step=1, maxX=0, dragging=false, sx=0, st=0, moved=0, lastInput=0, vel=0, prevX=0;
+function measure(){const r=cards[0].getBoundingClientRect(), r2=cards[1].getBoundingClientRect();step=r2.left-r.left;maxX=step*(cards.length-1);target=clamp(target,0,maxX)}
+addEventListener('resize',measure);
+const hint=$('#hint'); const used=()=>hint.classList.add('off');
+stage.addEventListener('wheel',e=>{if(document.body.classList.contains('view-index'))return;e.preventDefault();target=clamp(target+(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*1.1,0,maxX);lastInput=performance.now();used()},{passive:false});
+stage.addEventListener('pointerdown',e=>{dragging=true;sx=e.clientX;st=target;moved=0;stage.classList.add('drag');cur.classList.add('press');});
+addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));target=clamp(st-dx*1.5,-80,maxX+80);lastInput=performance.now();if(moved>5)used()});
+addEventListener('pointerup',e=>{
+  if(!dragging)return; dragging=false; stage.classList.remove('drag'); cur.classList.remove('press');
+  if(moved<6){const c=e.target.closest&&e.target.closest('.card'); if(c) openProject(+c.dataset.i,$('.card__frame',c)); return}
+  target=clamp(target+vel*14,0,maxX); lastInput=performance.now()-60;
+});
+addEventListener('keydown',e=>{
+  if(lbOpen()){return}
+  if(cur_i>=0||document.body.classList.contains('view-index')) return;
+  if(e.key==='ArrowRight'){target=clamp(Math.round(target/step+1)*step,0,maxX);used()}
+  if(e.key==='ArrowLeft'){target=clamp(Math.round(target/step-1)*step,0,maxX);used()}
+  if(e.key==='Enter'&&active>=0) openProject(active,$('.card__frame',cards[active]));
+});
+
+/* ---------- imleç ---------- */
+const cur=$('#cur'); let mx=-200,my=-200,cx=-200,cy=-200;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+stage.addEventListener('mouseenter',()=>cur.classList.add('big'));
+stage.addEventListener('mouseleave',()=>cur.classList.remove('big'));
+cards.forEach(c=>{c.addEventListener('mouseenter',()=>$('span',cur).textContent='Aç');c.addEventListener('mouseleave',()=>$('span',cur).textContent='Sürükle')});
+
+/* ---------- döngü ---------- */
+function loop(t){
+  // bırakınca en yakın karta yaslan
+  if(!dragging && t-lastInput>180){const snap=clamp(Math.round(target/step)*step,0,maxX);target+=(snap-target)*.12}
+  if(!dragging && (target<0||target>maxX)) target+=(clamp(target,0,maxX)-target)*.2;
+  curX+=(target-curX)*.085; vel=curX-prevX; prevX=curX;
+  track.style.transform=`translate3d(${-curX}px,0,0)`;
+  const sk=clamp(vel*-.06,-8,8), sc=1-Math.min(Math.abs(vel)*.0025,.08);
+  cards.forEach((c,k)=>{
+    const off=clamp((k*step-curX)/innerWidth,-.8,.8); // merkezden uzaklık
+    c.style.transform=`skewX(${sk}deg) scale(${sc}) translateY(${Math.abs(off)*30}px)`;
+    c.firstElementChild.nextElementSibling.firstElementChild.style.transform=`translate3d(${off*-14}%,0,0)`;
+  });
+  setActive(clamp(Math.round(curX/step),0,P.length-1));
+  cx+=(mx-cx)*.18; cy+=(my-cy)*.18; cur.style.left=cx+'px'; cur.style.top=cy+'px';
+  requestAnimationFrame(loop);
+}
+
+/* ---------- açılış ---------- */
+const firsts=cards.slice(0,3).map(c=>$('img',c)); let loaded=0;
+const start=()=>{if(document.body.classList.contains('ready'))return;measure();document.body.classList.add('ready');requestAnimationFrame(loop);route()};
+firsts.forEach(im=>{const done=()=>{if(++loaded>=firsts.length)setTimeout(start,150)};im.complete?done():(im.addEventListener('load',done,{once:true}),im.addEventListener('error',done,{once:true}))});
+setTimeout(start,3500);
+
+/* ---------- görünüm değiştirici ---------- */
+const views=$('#views'), vpill=$('.pill',views);
+function movePill(b){vpill.style.width=b.offsetWidth+'px';vpill.style.transform=`translateX(${b.offsetLeft-4}px)`}
+$$('button',views).forEach(b=>b.addEventListener('click',()=>{
+  $$('button',views).forEach(x=>x.classList.toggle('on',x===b));movePill(b);
+  document.body.classList.toggle('view-index',b.dataset.v==='index');
+}));
+addEventListener('load',()=>movePill($('button.on',views))); setTimeout(()=>movePill($('button.on',views)),300);
+
+/* ---------- indeks ---------- */
+$('#index').innerHTML=P.map((p,i)=>`<div class="irow"><h3>${p.tt}<small class="mono" style="color:var(--mute)">${pad(i+1)} · ${p.loc} · ${p.y}</small></h3>
+  <div class="thumbs">${p.img.map((id,k)=>`<button style="--d:${(i*.06+k*.04).toFixed(2)}" data-p="${i}" data-k="${k}"><img loading="lazy" src="${U(id,400)}" alt="${p.t}"></button>`).join('')}</div></div>`).join('');
+$$('#index .thumbs button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.p;const k=+b.dataset.k; if(k===0) openProject(i,b); else openLB(P[i].img,k)}));
+
+/* ---------- proje sayfası (FLIP geçişi) ---------- */
+const det=$('#det'), di=$('#detInner'); let cur_i=-1, fromEl=null;
+function render(i){
+  const p=P[i], nx=(i+1)%P.length;
+  di.innerHTML=`
+   <header class="det__hero"><img src="${U(p.img[0],1200)}" alt=""><img class="hi" alt="${p.t}">
+     <div class="det__ttl"><h1>${splitHTML(p.tt)}</h1><div class="mono">${pad(i+1)} / ${pad(P.length)}<br>${p.cat}<br>${p.y}</div></div></header>
+   <section class="det__intro"><p class="lead">${p.lead}</p><div><p class="t">${p.text}</p>
+     <dl class="mono"><dt>Konum</dt><dd>${p.loc}</dd><dt>Yıl</dt><dd>${p.y}</dd><dt>Ekipman</dt><dd>${p.gear}</dd><dt>Seri</dt><dd>${p.n}</dd></dl></div></section>
+   <div class="det__list">${p.img.slice(1).map((id,k)=>`<figure class="shot" data-k="${k+1}"><div class="shot__f"><img loading="lazy" src="${U(id,1800)}" alt="${p.t} ${k+2}"></div><figcaption class="mono"><span>${pad(k+2)} / ${pad(p.img.length)}</span><span>${p.t}</span></figcaption></figure>`).join('')}</div>
+   <div class="det__next"><img loading="lazy" src="${U(P[nx].img[0],1800)}" alt=""><div><span class="mono">Sonraki seri — ${pad(nx+1)}</span><h3>${P[nx].tt}</h3></div></div>`;
+  const hi=$('.hi',di); hi.onload=()=>hi.classList.add('ok'); hi.src=U(p.img[0],2400);
+  $$('.shot',di).forEach(s=>s.addEventListener('click',()=>openLB(p.img,+s.dataset.k)));
+  $('.det__next',di).addEventListener('click',()=>{det.scrollTo({top:0});fromEl=null;location.hash='proje/'+P[nx].slug});
+}
+function openProject(i,el){fromEl=el||null;location.hash='proje/'+P[i].slug}
+function show(i){
+  if(i===cur_i) return;
+  const swapping=cur_i>=0; cur_i=i; render(i); det.scrollTop=0; det.setAttribute('aria-hidden','false');
+  cur.classList.remove('big');
+  if(swapping){det.classList.remove('show');requestAnimationFrame(()=>requestAnimationFrame(()=>det.classList.add('show')));return}
+  if(fromEl){
+    const r=fromEl.getBoundingClientRect(), f=document.createElement('div'); f.className='flip';
+    Object.assign(f.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+    f.innerHTML=`<img src="${U(P[i].img[0],1200)}" alt="">`; document.body.appendChild(f);
+    fromEl.style.visibility='hidden'; const hidden=fromEl;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>Object.assign(f.style,{left:'0px',top:'0px',width:innerWidth+'px',height:innerHeight+'px'})));
+    setTimeout(()=>{det.classList.add('open','show');hidden.style.visibility='';setTimeout(()=>f.remove(),60)},1000);
+  } else { det.style.transition='opacity .6s'; det.classList.add('open'); requestAnimationFrame(()=>det.classList.add('show')); }
+  fromEl=null;
+  // şeritte bu projeye geç
+  target=clamp(i*step,0,maxX);
+}
+function hide(){
+  if(cur_i<0) return; cur_i=-1; det.classList.add('closing'); det.setAttribute('aria-hidden','true');
+  setTimeout(()=>{det.classList.remove('open','show','closing');det.style.transition='';di.innerHTML=''},700);
+}
+function route(){const m=location.hash.match(/^#proje\/(.+)$/);if(m){const i=P.findIndex(p=>p.slug===m[1]);if(i>=0)return show(i)}hide()}
+addEventListener('hashchange',route);
+$('#detX').addEventListener('click',()=>{history.pushState('',document.title,location.pathname+location.search);hide()});
+// detayda görsellerin kaydırmayla büyümesi
+det.addEventListener('scroll',()=>{$$('.shot__f',di).forEach(f=>{const r=f.getBoundingClientRect();const p=clamp((innerHeight-r.top)/(innerHeight*.9),0,1);f.style.transform=`scale(${.86+.14*p})`;f.firstElementChild.style.transform=`scale(${1.15-.15*p})`})},{passive:true});
+
+/* ---------- hakkında ---------- */
+const ab=o=>document.body.classList.toggle('about-open',o);
+$('#aboutBtn').onclick=()=>ab(true); $('#aboutX').onclick=()=>ab(false); $('#scrim').onclick=()=>ab(false);
+$('#logo').onclick=e=>{e.preventDefault();if(cur_i>=0)$('#detX').click();target=0};
+
+/* ---------- ışık kutusu ---------- */
+const lb=$('#lb'), lbImg=$('img',lb); let set=[],li=0; const lbOpen=()=>lb.classList.contains('open');
+function lbShow(){lbImg.classList.remove('ok');const s=U(set[li],2400),im=new Image();im.onload=()=>{lbImg.src=s;requestAnimationFrame(()=>lbImg.classList.add('ok'))};im.src=s;$('#lbC').textContent=`${pad(li+1)} / ${pad(set.length)}`}
+function openLB(s,i){set=s;li=i;lb.classList.add('open');lbShow()}
+const stp=d=>{li=(li+d+set.length)%set.length;lbShow()};
+$('.p',lb).onclick=()=>stp(-1); $('.n',lb).onclick=()=>stp(1); $('.x',lb).onclick=()=>lb.classList.remove('open');
+let tsx=0; lb.addEventListener('touchstart',e=>tsx=e.touches[0].clientX,{passive:true}); lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tsx;if(Math.abs(d)>50)stp(d<0?1:-1)});
+addEventListener('keydown',e=>{
+  if(lbOpen()){if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowRight')stp(1);if(e.key==='ArrowLeft')stp(-1);return}
+  if(e.key==='Escape'){if(document.body.classList.contains('about-open'))ab(false);else if(cur_i>=0)$('#detX').click()}
+});
+</script>
+</body>
+</html>
