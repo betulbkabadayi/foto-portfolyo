@@ -19,9 +19,17 @@ h1 span+span{animation-delay:.1s;color:#c9a46a}
 @keyframes up{to{transform:none}}
 header p{max-width:420px;line-height:1.7;color:#a39e96;opacity:0;animation:fade 1s .5s forwards}
 @keyframes fade{to{opacity:1}}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.5vw,22px);padding:0 clamp(20px,4vw,56px) 60px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.5vw,22px);padding:0 clamp(20px,4vw,56px) 60px}
 .demo{position:relative;display:block;height:min(72vh,720px);overflow:hidden;border-radius:4px;opacity:0;transform:translateY(60px);animation:rise 1.3s var(--ease) forwards}
-.demo:nth-child(2){animation-delay:.12s}.demo:nth-child(3){animation-delay:.24s}
+.demo:nth-child(2){animation-delay:.12s}.demo:nth-child(3){animation-delay:.24s}.demo:nth-child(4){animation-delay:.36s}
+.d4{background:radial-gradient(circle at 50% 42%,#1b2240 0%,#05060b 60%)}
+.d4 h2{font-family:"Instrument Serif";font-style:italic;font-weight:400}
+.orb{position:absolute;left:50%;top:38%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(201,211,255,.35),rgba(20,26,50,.9) 60%);box-shadow:0 0 80px rgba(91,124,255,.35);transition:transform 1.6s var(--ease)}
+.orb::before,.orb::after{content:"";position:absolute;inset:-18%;border:1px dashed rgba(201,211,255,.25);border-radius:50%;transform:rotateX(70deg);animation:o 14s linear infinite}
+.orb::after{inset:-34%;border-style:solid;border-color:rgba(255,184,107,.25);animation-duration:22s;animation-direction:reverse}
+@keyframes o{to{transform:rotateX(70deg) rotateZ(360deg)}}
+.orb i{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffb86b;box-shadow:0 0 10px #ffb86b}
+.d4:hover .orb{transform:translate(-50%,-50%) scale(1.06)}
 @keyframes rise{to{opacity:1;transform:none}}
 .demo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s var(--ease),filter .8s;filter:brightness(.55)}
 .demo:hover img{transform:scale(1);filter:brightness(.8)}
@@ -37,13 +45,15 @@ header p{max-width:420px;line-height:1.7;color:#a39e96;opacity:0;animation:fade 
 .demo:hover .go{background:#ece8e1;color:#0c0c0b}
 .sw{display:flex;gap:6px}.sw i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.3)}
 footer{padding:0 clamp(20px,4vw,56px) 50px;color:#77726b;font-size:13px;line-height:1.7}
-@media(max-width:900px){.grid{grid-template-columns:1fr}.demo{height:70vh}.demo ul{max-height:220px;opacity:1}}
+@media(max-width:1200px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+@media(max-width:900px){.demo{height:70vh}.demo ul{max-height:220px;opacity:1}}
 </style>
 </head>
 <body>
 <header>
   <h1><span>Portfolyo</span><span>demoları</span></h1>
-  <p>Üç farklı tasarım dili. Her birinde aynı altı proje var: ana sayfa, proje sayfaları, büyük görüntüleme ve geçişler çalışıyor. Gezin, beğendiğiniz parçaları söyleyin; birleştirip sizinkini kuralım.</p>
+  <p>Dört farklı tasarım dili. İlk üçünde aynı altı proje var; dördüncüsü gittiğin yerleri dönen bir dünya üzerinde gösteriyor: ana sayfa, proje sayfaları, büyük görüntüleme ve geçişler çalışıyor. Gezin, beğendiğiniz parçaları söyleyin; birleştirip sizinkini kuralım.</p>
 </header>
 <main class="grid">
   <a class="demo d1" href="demo-1-noir.html">
@@ -75,6 +85,17 @@ footer{padding:0 clamp(20px,4vw,56px) 50px;color:#77726b;font-size:13px;line-hei
       <div>
         <h2>Sergi</h2>
         <ul><li>Tam ekran, sürüklenen galeri</li><li>Hıza göre eğilen kartlar</li><li>Aktif fotoğraftan ortam ışığı</li><li>Karttan tam ekrana büyüyen geçiş</li><li>Şerit / İndeks görünümü</li></ul>
+        <span class="go">Aç →</span>
+      </div>
+    </div>
+  </a>
+  <a class="demo d4" href="demo-4-yorunge.html">
+    <div class="orb"><i style="left:58%;top:30%"></i><i style="left:40%;top:36%"></i><i style="left:26%;top:44%"></i><i style="left:66%;top:62%"></i></div>
+    <div class="in">
+      <div class="no"><span>Demo 04 · Yeni</span><span class="sw"><i style="background:#04050a"></i><i style="background:#c9d3ff"></i><i style="background:#ffb86b"></i></span></div>
+      <div>
+        <h2>Yörünge</h2>
+        <ul><li>Noktalardan oluşan 3D dünya</li><li>Gittiğin şehirler parlayan işaretler</li><li>Ülke / şehir listesi ve zaman çizgisi</li><li>Yörüngede dönen polaroidler</li><li>Rotayı oynat: şehir şehir gezer</li></ul>
         <span class="go">Aç →</span>
       </div>
     </div>
