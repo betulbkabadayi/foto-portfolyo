@@ -21,7 +21,6 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img{display:block;width:100%;height:100%;object-fit:cover}
 .mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-em,i.s{font-style:italic}
 
 #gl{position:fixed;inset:0;transition:transform 1.3s var(--ease)}
 #gl canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
@@ -47,57 +46,77 @@ body.ready .boot{opacity:0;visibility:hidden}
 .nav a.back:hover{background:var(--fg);color:var(--bg)}
 @media(max-width:800px){.nav__mid{display:none}}
 
-/* giriş animasyonları */
 .fx{opacity:0;transform:translateY(24px);transition:opacity 1.2s var(--out),transform 1.2s var(--out);transition-delay:var(--d,0s)}
 body.ready .fx{opacity:1;transform:none}
 
 /* sol kolon */
-.side{position:fixed;left:var(--pad);top:110px;bottom:34px;width:min(310px,30vw);z-index:20;display:flex;flex-direction:column;gap:30px;transition:opacity .8s,transform 1s var(--out)}
+.side{position:fixed;left:var(--pad);top:104px;bottom:34px;width:min(320px,30vw);z-index:20;display:flex;flex-direction:column;gap:24px;transition:opacity .8s,transform 1s var(--out)}
 body.panel .side{opacity:0;transform:translateX(-30px);pointer-events:none}
-.side h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,4.4vw,68px);line-height:.92;letter-spacing:-.01em}
+.side h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,4.2vw,66px);line-height:.92;letter-spacing:-.01em}
 .side h1 em{color:var(--amber)}
-.side .lead{margin-top:16px;font-size:14px;line-height:1.65;color:rgba(238,240,246,.7)}
-.stats{display:flex;gap:26px;margin-top:22px}
-.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:38px;line-height:1}
+.side .lead{margin-top:14px;font-size:14px;line-height:1.6;color:rgba(238,240,246,.7)}
+.stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:20px;margin-top:20px}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:32px;line-height:1}
+.stats span{color:var(--mute)}
+.search{position:relative;margin-top:20px}
+.search input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:40px;padding:11px 46px 11px 16px;color:var(--fg);font:inherit;font-size:14px;outline:none;transition:border-color .3s,background .3s}
+.search input::placeholder{color:var(--mute)}
+.search input:focus{border-color:var(--amber);background:rgba(255,255,255,.07)}
+.search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--mute)}
+.qres{list-style:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:rgba(9,10,16,.96);border:1px solid var(--line);border-radius:12px;overflow:hidden;z-index:5;display:none}
+.qres.on{display:block}
+.qres button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;text-align:left;font-size:14px}
+.qres button span{color:var(--mute)}
+.qres button:hover,.qres button.act{background:rgba(255,184,107,.1);color:var(--amber)}
 .clist{list-style:none;overflow-y:auto;min-height:0;flex:1;border-top:1px solid var(--line);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .co{border-bottom:1px solid var(--line)}
-.co__h{width:100%;display:grid;grid-template-columns:34px 1fr auto;align-items:center;padding:12px 0;text-align:left;transition:color .3s,padding .5s var(--out)}
+.co__h{width:100%;display:grid;grid-template-columns:34px 1fr auto;align-items:center;padding:11px 0;text-align:left;transition:color .3s,padding .5s var(--out)}
 .co__h:hover{padding-left:8px}
 .co__h .cn{font-size:16px}
 .co.open .co__h{color:var(--amber)}
 .co__cities{list-style:none;max-height:0;overflow:hidden;transition:max-height .7s var(--ease)}
 .co.open .co__cities{max-height:400px}
-.co__cities button{position:relative;width:100%;display:flex;justify-content:space-between;padding:8px 0 8px 34px;font-size:14px;color:rgba(238,240,246,.75);transition:color .3s,padding .4s var(--out)}
+.co__cities button{position:relative;width:100%;display:flex;justify-content:space-between;padding:8px 0 8px 34px;font-size:14px;color:rgba(238,240,246,.75);transition:color .3s,padding .4s var(--out),opacity .3s}
 .co__cities button:hover,.co__cities button.on{color:var(--fg);padding-left:42px}
 .co__cities button.on::before{content:"●";color:var(--amber);position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:8px}
+.co__cities button.off{opacity:.3}
 @media(max-width:800px){
-  .side{top:84px;bottom:auto;width:auto;right:var(--pad)}
-  .side h1{font-size:40px}.side .lead{display:none}.clist{display:none}
-  .stats{margin-top:12px}.stats b{font-size:28px}
+  .side{top:80px;bottom:auto;width:auto;right:var(--pad);gap:0}
+  .side h1{font-size:36px}.side .lead{display:none}.clist{display:none}
+  .stats{margin-top:10px;gap:14px}.stats b{font-size:24px}
+  .search{margin-top:12px}
 }
 
 /* sağ HUD */
-.hud{position:fixed;right:var(--pad);top:110px;z-index:20;text-align:right;display:flex;flex-direction:column;gap:8px;color:var(--mute);transition:opacity .6s}
+.hud{position:fixed;right:var(--pad);top:104px;z-index:20;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px;color:var(--mute);transition:opacity .6s}
 .hud b{color:var(--fg);font-weight:400}
-body.panel .hud{opacity:0}
+.hud .gap{margin-top:16px}
+body.panel .hud{opacity:0;pointer-events:none}
+.chips{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-top:4px}
+.chips button{padding:6px 12px;border:1px solid var(--line);border-radius:30px;color:var(--mute);transition:all .35s var(--out)}
+.chips button:hover{color:var(--fg);border-color:rgba(238,240,246,.5);transform:translateX(-4px)}
+.chips button.on{background:var(--amber);color:#1a1208;border-color:var(--amber)}
+.keys{margin-top:16px;line-height:1.9}
+.keys kbd{font-family:var(--mono);border:1px solid var(--line);border-radius:5px;padding:1px 6px;margin-left:4px}
 @media(max-width:800px){.hud{display:none}}
 
 /* zaman çizgisi */
-.tl{position:fixed;left:50%;bottom:28px;z-index:25;width:min(720px,calc(100vw - 2*var(--pad)));transform:translateX(-50%);display:flex;align-items:center;gap:18px;transition:transform 1.3s var(--ease),opacity 1.2s .6s;opacity:0}
+.tl{position:fixed;left:50%;bottom:28px;z-index:25;width:min(720px,calc(100vw - 2*var(--pad)));transform:translateX(-50%);display:flex;align-items:center;gap:18px;opacity:0;transition:transform 1.3s var(--ease),opacity 1.2s .6s}
 body.ready .tl{opacity:1}
 body.panel .tl{transform:translateX(calc(-50% - 14vw))}
-.play{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--line);border-radius:40px;background:rgba(4,5,10,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .3s,background .3s}
+.play{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--line);border-radius:40px;background:rgba(4,5,10,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .3s}
 .play:hover{border-color:var(--amber)}
 .play i{width:0;height:0;border-left:8px solid var(--amber);border-top:5px solid transparent;border-bottom:5px solid transparent}
 .play.on i{width:8px;height:10px;border:0;border-left:3px solid var(--amber);border-right:3px solid var(--amber)}
 .tl__track{flex:1;position:relative;height:40px}
 .tl__line{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
 .tl__fill{position:absolute;left:0;top:50%;height:1px;background:var(--amber);width:0;transition:width 1s var(--out)}
-.tl__dot{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;display:grid;place-items:center}
+.tl__dot{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;display:grid;place-items:center;transition:opacity .4s}
 .tl__dot::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--mute);transition:all .4s var(--out)}
 .tl__dot:hover::before{background:var(--fg);transform:scale(1.6)}
 .tl__dot.done::before{background:var(--amber)}
 .tl__dot.on::before{background:var(--amber);transform:scale(2.2);box-shadow:0 0 10px var(--amber)}
+.tl__dot.off{opacity:.25}
 .tl__dot span{position:absolute;bottom:20px;left:50%;transform:translate(-50%,6px);white-space:nowrap;opacity:0;transition:all .3s;pointer-events:none;color:var(--fg)}
 .tl__dot:hover span,.tl__dot.on span{opacity:1;transform:translate(-50%,0)}
 .tl__yr{position:absolute;top:30px;transform:translateX(-50%);color:var(--mute);font-size:10px}
@@ -107,32 +126,40 @@ body.panel .tl{transform:translateX(calc(-50% - 14vw))}
 .labels{position:fixed;inset:0;pointer-events:none;z-index:15}
 .lab{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;transition:opacity .35s;will-change:transform}
 .lab.show{opacity:1}
-.lab div{transform:translate(14px,-50%);padding:6px 11px;border:1px solid rgba(255,184,107,.4);border-radius:30px;background:rgba(4,5,10,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;gap:10px;align-items:baseline}
-.lab b{font-weight:400;font-size:14px}
+.lab>div{transform:translate(14px,-50%);padding:6px 12px 6px 6px;border:1px solid rgba(255,184,107,.4);border-radius:40px;background:rgba(4,5,10,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;gap:10px;align-items:center}
+.lab .th{width:0;height:30px;border-radius:50%;overflow:hidden;transition:width .4s var(--out)}
+.lab.hov .th{width:30px}
+.lab b{font-weight:400;font-size:14px;padding-left:4px}
 .lab span{color:var(--mute)}
+.lab.mini>div{padding:3px 9px;border-color:rgba(255,184,107,.22)}
+.lab.mini b{font-size:12px;padding:0}
+.lab.mini span{display:none}
 
 /* panel */
 .pn{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);z-index:40;background:rgba(9,10,16,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-left:1px solid var(--line);
   transform:translateX(100%);transition:transform 1.1s var(--ease);overflow-y:auto;overscroll-behavior:contain;padding:26px clamp(22px,2.6vw,36px) 40px}
 body.panel .pn{transform:none}
-.pn__top{display:flex;justify-content:space-between;align-items:center;color:var(--mute)}
+.pn__top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mute)}
+.pn__top .r{display:flex;gap:10px;align-items:center}
+.share{padding:9px 14px;border:1px solid var(--line);border-radius:30px;transition:border-color .3s,color .3s}
+.share:hover{border-color:var(--amber);color:var(--fg)}
 .pn__x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .6s var(--out),background .3s,color .3s;color:var(--fg)}
 .pn__x:hover{transform:rotate(90deg);background:var(--fg);color:var(--bg)}
 .pn__body>*{opacity:0;transform:translateY(18px);animation:pin .9s var(--out) forwards;animation-delay:calc(.25s + var(--k)*.07s)}
 @keyframes pin{to{opacity:1;transform:none}}
-.pn__cc{margin-top:42px;color:var(--amber)}
+.pn__cc{margin-top:38px;color:var(--amber)}
 .pn h2{font-family:var(--serif);font-weight:400;font-size:clamp(54px,6vw,86px);line-height:.9;margin-top:10px;letter-spacing:-.01em}
-.pn__meta{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pn__meta{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .pn__meta span{display:block;color:var(--mute);margin-bottom:6px}
-.pn__meta b{font-weight:400;font-size:14px}
-.pn__note{margin-top:24px;font-size:15px;line-height:1.75;color:rgba(238,240,246,.78)}
-.pn__ph{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.pn__meta b{font-weight:400;font-size:13px}
+.pn__note{margin-top:22px;font-size:15px;line-height:1.75;color:rgba(238,240,246,.78)}
+.pn__ph{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
 .pn__ph button{overflow:hidden;aspect-ratio:4/5;position:relative;cursor:zoom-in}
 .pn__ph button:first-child{grid-column:1/-1;aspect-ratio:16/10}
 .pn__ph img{transform:scale(1.2);clip-path:inset(100% 0 0 0);animation:ph 1.3s var(--ease) forwards;animation-delay:calc(.5s + var(--k)*.12s);transition:transform 1.2s var(--out)}
 @keyframes ph{to{clip-path:inset(0 0 0 0);transform:scale(1)}}
 .pn__ph button:hover img{transform:scale(1.06)}
-.pn__nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+.pn__nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
 .pn__nav button{text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:4px;transition:border-color .3s,background .3s}
 .pn__nav button:last-child{text-align:right}
 .pn__nav button:hover{border-color:var(--amber);background:rgba(255,184,107,.06)}
@@ -142,6 +169,10 @@ body.panel .pn{transform:none}
   body.panel #gl{transform:translateY(-22vh)}
   .pn__cc{margin-top:18px}
 }
+
+/* bildirim */
+.toast{position:fixed;left:50%;top:24px;z-index:80;transform:translate(-50%,-80px);padding:10px 18px;border-radius:30px;background:var(--amber);color:#1a1208;transition:transform .6s var(--out)}
+.toast.on{transform:translate(-50%,0)}
 
 /* ışık kutusu */
 .lb{position:fixed;inset:0;z-index:60;background:rgba(3,4,8,.96);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
@@ -172,11 +203,17 @@ body.panel .pn{transform:none}
   <div class="fx" style="--d:.2s">
     <span class="mono" style="color:var(--mute)">Gittiğim yerler</span>
     <h1 style="margin-top:12px">Dünyada<br><em>bıraktığım</em> izler</h1>
-    <p class="lead">Küreyi sürükleyip döndür. Parlayan bir noktaya, yörüngedeki bir fotoğrafa ya da listeden bir şehre tıkla.</p>
+    <p class="lead">Küreyi döndür, amber renkte parlayan ülkelere bak. Bir noktaya, yörüngedeki bir fotoğrafa ya da listeden bir şehre tıkla.</p>
     <div class="stats">
-      <div><b data-n="countries">0</b><span class="mono" style="color:var(--mute)">Ülke</span></div>
-      <div><b data-n="cities">0</b><span class="mono" style="color:var(--mute)">Şehir</span></div>
-      <div><b data-n="km">0</b><span class="mono" style="color:var(--mute)">Km rota</span></div>
+      <div><b data-n="countries">0</b><span class="mono">Ülke</span></div>
+      <div><b data-n="cities">0</b><span class="mono">Şehir</span></div>
+      <div><b data-n="km">0</b><span class="mono">Km</span></div>
+      <div><b data-n="pct">0</b><span class="mono">% Dünya</span></div>
+    </div>
+    <div class="search">
+      <input id="q" type="text" placeholder="Şehir ya da ülke ara" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <ul class="qres" id="qres"></ul>
     </div>
   </div>
   <ul class="clist fx" id="clist" style="--d:.4s"></ul>
@@ -185,7 +222,11 @@ body.panel .pn{transform:none}
 <div class="hud mono fx" style="--d:.5s">
   <span>Bakış açısı</span>
   <b id="hudLat">—</b><b id="hudLon">—</b>
-  <span style="margin-top:14px">Sürükle · Yakınlaştır · Tıkla</span>
+  <span class="gap">Güneş şu an tepede</span>
+  <b id="hudSun">—</b>
+  <span class="gap">Seriye göre</span>
+  <div class="chips" id="chips"></div>
+  <div class="keys"><kbd>/</kbd> ara<br><kbd>←</kbd><kbd>→</kbd> durak<br><kbd>Esc</kbd> kapat</div>
 </div>
 
 <div class="tl">
@@ -196,9 +237,11 @@ body.panel .pn{transform:none}
 <div class="labels" id="labels"></div>
 
 <aside class="pn" id="pn" aria-hidden="true">
-  <div class="pn__top mono"><span id="pnIdx"></span><button class="pn__x" id="pnX" aria-label="Kapat">✕</button></div>
+  <div class="pn__top mono"><span id="pnIdx"></span><div class="r"><button class="share mono" id="share">Linki kopyala</button><button class="pn__x" id="pnX" aria-label="Kapat">✕</button></div></div>
   <div class="pn__body" id="pnBody"></div>
 </aside>
+
+<div class="toast mono" id="toast">Link kopyalandı</div>
 
 <div class="lb" id="lb"><img alt=""><button class="p mono">← Önceki</button><button class="n mono">Sonraki →</button><button class="x mono">Kapat ✕</button><span class="c mono" id="lbC"></span></div>
 
@@ -209,23 +252,28 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 /* ======================= VERİ: gittiğin yerler (tarih sırasıyla) ======================= */
 const U=(id,w=1200)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 const C=[
- {city:'Ankara',country:'Türkiye',cc:'TR',lat:39.93,lon:32.86,date:'Mart 2022',serie:'Yüzler',note:'Her şeyin başladığı şehir. İlk portre denemelerim Kızılay’ın kalabalığında, tanımadığım insanlarla.',img:['1507003211169-0a1dd7228f2d','1531746020798-e6953c6e8e04','1544005313-94ddf0286df2']},
- {city:'İstanbul',country:'Türkiye',cc:'TR',lat:41.01,lon:28.98,date:'Haziran 2022',serie:'Şehir Işıkları',note:'Gece vapurları, Galata’dan uzun pozlamalar ve ilk tripodum.',img:['1514565131-fce0801e5785','1449824913935-59a10b8d2000']},
- {city:'İzmir',country:'Türkiye',cc:'TR',lat:38.42,lon:27.14,date:'Ağustos 2022',serie:'Kıyı Çizgisi',note:'Ege’de gün batımı kovaladığım bir hafta. ND filtreyle ilk tanışma.',img:['1500534314209-a25ddb2bd429','1495954484750-af469f2f9be5','1475924156734-496f6cac6ec1']},
- {city:'Kapadokya',country:'Türkiye',cc:'TR',lat:38.64,lon:34.83,date:'Ekim 2022',serie:'Yolda',note:'Çadırda geçen üç gece. Sabahları balonlardan önce kalkıp vadinin ışığını bekledim.',img:['1504280390367-361c6d9f38f4','1469474968028-56623f02e42e','1465146344425-f00d5f5c8f07']},
- {city:'Paris',country:'Fransa',cc:'FR',lat:48.86,lon:2.35,date:'Nisan 2023',serie:'Yolda',note:'Klişelerden kaçmaya çalışıp yine de Eyfel’i çektiğim şehir.',img:['1502602898657-3e91760cbb34','1534528741775-53994a69daeb']},
- {city:'Londra',country:'Birleşik Krallık',cc:'GB',lat:51.51,lon:-0.13,date:'Nisan 2023',serie:'Şehir Işıkları',note:'Yağmur, ıslak asfalt ve yansımalar. Sokak fotoğrafçılığına ısındığım yer.',img:['1513635269975-59663e0ac1ad','1517841905240-472988babdf9']},
- {city:'Stokksnes',country:'İzlanda',cc:'IS',lat:64.25,lon:-14.97,date:'Şubat 2024',serie:'Kıyı Çizgisi',note:'Siyah kum ve Vestrahorn. Rüzgârdan tripodu tutarak çektiğim en sevdiğim kare.',img:['1511300636408-a63a89df3482','1501785888041-af3ef285b470']},
- {city:'New York',country:'ABD',cc:'US',lat:40.71,lon:-74.01,date:'Mayıs 2024',serie:'Şehir Işıkları',note:'Gökdelenlerin arasında kaybolan ışık. Her köşe ayrı bir kadraj.',img:['1480714378408-67cf0d13bc1b','1529626455594-4ff0802cfb7e']},
- {city:'Chicago',country:'ABD',cc:'US',lat:41.88,lon:-87.63,date:'Mayıs 2024',serie:'Şehir Işıkları',note:'Göl kıyısından gece silueti. Mimari fotoğrafa merak sardığım durak.',img:['1477959858617-67f85cf4f1df']},
- {city:'Banff',country:'Kanada',cc:'CA',lat:51.18,lon:-115.57,date:'Ağustos 2024',serie:'Zirveler',note:'Moraine Gölü’nde gün doğumu için gece 3’te kuyruğa girdik. Değdi.',img:['1493246507139-91e8fad9978e','1500530855697-b586d89ba3ee']},
- {city:'Yosemite',country:'ABD',cc:'US',lat:37.75,lon:-119.59,date:'Eylül 2024',serie:'Zirveler',note:'El Capitan’ın gölgesinde sabah sisi. Ölçek duygusunu anlatmak en zoru.',img:['1426604966848-d7adac402bff','1441974231531-c6227db76b6e']},
- {city:'Atitlán',country:'Guatemala',cc:'GT',lat:14.69,lon:-91.2,date:'Aralık 2024',serie:'Yolda',note:'Volkanların arasında bir göl. Renklerin en doygun olduğu seyahat.',img:['1532274402911-5a369e4c4bb5','1472214103451-9374bd1c798e']},
- {city:'Zermatt',country:'İsviçre',cc:'CH',lat:46.02,lon:7.75,date:'Mart 2025',serie:'Zirveler',note:'Bulutların üstünde zirveler ve −15°C’de yıldız fotoğrafı.',img:['1506905925346-21bda4d32df4','1519681393784-d120267933ba','1447752875215-b2761acb3c5d']},
- {city:'Rize',country:'Türkiye',cc:'TR',lat:40.95,lon:41.1,date:'Eylül 2025',serie:'Sisli Sabahlar',note:'Ayder’de sisin yaylaya indiği sabahlar. Seri burada doğdu.',img:['1470071459604-3b5ec3a7fe05','1433086966358-54859d0ed716']},
- {city:'Wanaka',country:'Yeni Zelanda',cc:'NZ',lat:-44.7,lon:169.13,date:'Şubat 2026',serie:'Kıyı Çizgisi',note:'Dünyanın öbür ucu. Göldeki o yalnız ağaç, sakin bir mavi saat.',img:['1494500764479-0c8f2919a3d8']}
+ {city:'Ankara',country:'Türkiye',cc:'TR',tz:'Europe/Istanbul',lat:39.93,lon:32.86,date:'Mart 2022',serie:'Yüzler',note:'Her şeyin başladığı şehir. İlk portre denemelerim Kızılay’ın kalabalığında, tanımadığım insanlarla.',img:['1507003211169-0a1dd7228f2d','1531746020798-e6953c6e8e04','1544005313-94ddf0286df2']},
+ {city:'İstanbul',country:'Türkiye',cc:'TR',tz:'Europe/Istanbul',lat:41.01,lon:28.98,date:'Haziran 2022',serie:'Şehir Işıkları',note:'Gece vapurları, Galata’dan uzun pozlamalar ve ilk tripodum.',img:['1514565131-fce0801e5785','1449824913935-59a10b8d2000']},
+ {city:'İzmir',country:'Türkiye',cc:'TR',tz:'Europe/Istanbul',lat:38.42,lon:27.14,date:'Ağustos 2022',serie:'Kıyı Çizgisi',note:'Ege’de gün batımı kovaladığım bir hafta. ND filtreyle ilk tanışma.',img:['1500534314209-a25ddb2bd429','1495954484750-af469f2f9be5','1475924156734-496f6cac6ec1']},
+ {city:'Kapadokya',country:'Türkiye',cc:'TR',tz:'Europe/Istanbul',lat:38.64,lon:34.83,date:'Ekim 2022',serie:'Yolda',note:'Çadırda geçen üç gece. Sabahları balonlardan önce kalkıp vadinin ışığını bekledim.',img:['1504280390367-361c6d9f38f4','1469474968028-56623f02e42e','1465146344425-f00d5f5c8f07']},
+ {city:'Paris',country:'Fransa',cc:'FR',tz:'Europe/Paris',lat:48.86,lon:2.35,date:'Nisan 2023',serie:'Yolda',note:'Klişelerden kaçmaya çalışıp yine de Eyfel’i çektiğim şehir.',img:['1502602898657-3e91760cbb34','1534528741775-53994a69daeb']},
+ {city:'Londra',country:'Birleşik Krallık',cc:'GB',tz:'Europe/London',lat:51.51,lon:-0.13,date:'Nisan 2023',serie:'Şehir Işıkları',note:'Yağmur, ıslak asfalt ve yansımalar. Sokak fotoğrafçılığına ısındığım yer.',img:['1513635269975-59663e0ac1ad','1517841905240-472988babdf9']},
+ {city:'Stokksnes',country:'İzlanda',cc:'IS',tz:'Atlantic/Reykjavik',lat:64.25,lon:-14.97,date:'Şubat 2024',serie:'Kıyı Çizgisi',note:'Siyah kum ve Vestrahorn. Rüzgârdan tripodu tutarak çektiğim en sevdiğim kare.',img:['1511300636408-a63a89df3482','1501785888041-af3ef285b470']},
+ {city:'New York',country:'ABD',cc:'US',tz:'America/New_York',lat:40.71,lon:-74.01,date:'Mayıs 2024',serie:'Şehir Işıkları',note:'Gökdelenlerin arasında kaybolan ışık. Her köşe ayrı bir kadraj.',img:['1480714378408-67cf0d13bc1b','1529626455594-4ff0802cfb7e']},
+ {city:'Chicago',country:'ABD',cc:'US',tz:'America/Chicago',lat:41.88,lon:-87.63,date:'Mayıs 2024',serie:'Şehir Işıkları',note:'Göl kıyısından gece silueti. Mimari fotoğrafa merak sardığım durak.',img:['1477959858617-67f85cf4f1df']},
+ {city:'Banff',country:'Kanada',cc:'CA',tz:'America/Edmonton',lat:51.18,lon:-115.57,date:'Ağustos 2024',serie:'Zirveler',note:'Moraine Gölü’nde gün doğumu için gece 3’te kuyruğa girdik. Değdi.',img:['1493246507139-91e8fad9978e','1500530855697-b586d89ba3ee']},
+ {city:'Yosemite',country:'ABD',cc:'US',tz:'America/Los_Angeles',lat:37.75,lon:-119.59,date:'Eylül 2024',serie:'Zirveler',note:'El Capitan’ın gölgesinde sabah sisi. Ölçek duygusunu anlatmak en zoru.',img:['1426604966848-d7adac402bff','1441974231531-c6227db76b6e']},
+ {city:'Atitlán',country:'Guatemala',cc:'GT',tz:'America/Guatemala',lat:14.69,lon:-91.2,date:'Aralık 2024',serie:'Yolda',note:'Volkanların arasında bir göl. Renklerin en doygun olduğu seyahat.',img:['1532274402911-5a369e4c4bb5','1472214103451-9374bd1c798e']},
+ {city:'Zermatt',country:'İsviçre',cc:'CH',tz:'Europe/Zurich',lat:46.02,lon:7.75,date:'Mart 2025',serie:'Zirveler',note:'Bulutların üstünde zirveler ve −15°C’de yıldız fotoğrafı.',img:['1506905925346-21bda4d32df4','1519681393784-d120267933ba','1447752875215-b2761acb3c5d']},
+ {city:'Rize',country:'Türkiye',cc:'TR',tz:'Europe/Istanbul',lat:40.95,lon:41.1,date:'Eylül 2025',serie:'Sisli Sabahlar',note:'Ayder’de sisin yaylaya indiği sabahlar. Seri burada doğdu.',img:['1470071459604-3b5ec3a7fe05','1433086966358-54859d0ed716']},
+ {city:'Wanaka',country:'Yeni Zelanda',cc:'NZ',tz:'Pacific/Auckland',lat:-44.7,lon:169.13,date:'Şubat 2026',serie:'Kıyı Çizgisi',note:'Dünyanın öbür ucu. Göldeki o yalnız ağaç, sakin bir mavi saat.',img:['1494500764479-0c8f2919a3d8']}
 ];
+// harita verisindeki (Natural Earth) İngilizce ülke adları
+const EN={'Türkiye':'Turkey','Fransa':'France','Birleşik Krallık':'United Kingdom','İzlanda':'Iceland','ABD':'United States of America','Kanada':'Canada','Guatemala':'Guatemala','İsviçre':'Switzerland','Yeni Zelanda':'New Zealand'};
+const HOME=0;
 const COUNTRIES=[...new Set(C.map(c=>c.country))].map(n=>({name:n,cc:C.find(c=>c.country===n).cc,cities:C.map((c,i)=>c.country===n?i:-1).filter(i=>i>=0)}));
+const cIdx=name=>COUNTRIES.findIndex(c=>c.name===name);
+const SERIES=['Tümü',...new Set(C.map(c=>c.serie))];
 const pad=n=>String(n).padStart(2,'0');
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
 const D2R=Math.PI/180, mobile=()=>innerWidth<800;
@@ -234,10 +282,20 @@ const toLatLon=v=>{const n=v.clone().normalize();let lon=Math.atan2(n.z,-n.x)/D2
 const fmtLL=(lat,lon)=>`${Math.abs(lat).toFixed(2)}° ${lat>=0?'K':'G'} · ${Math.abs(lon).toFixed(2)}° ${lon>=0?'D':'B'}`;
 function haversine(a,b){const R=6371,dLat=(b.lat-a.lat)*D2R,dLon=(b.lon-a.lon)*D2R;const h=Math.sin(dLat/2)**2+Math.cos(a.lat*D2R)*Math.cos(b.lat*D2R)*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 const totalKm=C.slice(1).reduce((s,c,i)=>s+haversine(C[i],c),0);
+const norm=s=>s.toLocaleLowerCase('tr').replace(/ı/g,'i').normalize('NFD').replace(/[̀-ͯ]/g,'');
+
+/* güneşin tepede olduğu nokta (yaklaşık) */
+function subsolar(d=new Date()){
+  const doy=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5;
+  const decl=-23.44*Math.cos(2*Math.PI/365*(doy+10));
+  const h=d.getUTCHours()+d.getUTCMinutes()/60;
+  let lon=-(h-12)*15; lon=((lon+540)%360)-180;
+  return {lat:decl,lon};
+}
 
 /* ======================= TWEEN ======================= */
 const tweens=new Set();
-const ease={io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, out:t=>1-Math.pow(1-t,4), back:t=>{const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)}};
+const ease={io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, out:t=>1-Math.pow(1-t,4), back:t=>{const c=1.7;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)}, lin:t=>t};
 function tween({dur=1,delay=0,e=ease.out,up,done}){const tw={t0:performance.now()+delay*1000,dur:dur*1000,e,up,done,dead:false};tweens.add(tw);return tw}
 function runTweens(now){tweens.forEach(tw=>{if(tw.dead){tweens.delete(tw);return}const k=(now-tw.t0)/tw.dur;if(k<0)return;const c=Math.min(k,1);tw.up&&tw.up(tw.e(c));if(c>=1){tweens.delete(tw);tw.done&&tw.done()}})}
 
@@ -249,20 +307,26 @@ wrap.appendChild(renderer.domElement);
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.1,200);
 const baseDist=()=>mobile()?4.9:3.5;
-camera.position.copy(toVec(32,18).multiplyScalar(baseDist()));
+camera.position.copy(toVec(32,18).multiplyScalar(9));
 camera.lookAt(0,0,0);
 const controls=new OrbitControls(camera,renderer.domElement);
-Object.assign(controls,{enableDamping:true,dampingFactor:.06,enablePan:false,rotateSpeed:.45,zoomSpeed:.6,minDistance:1.9,maxDistance:7,autoRotate:true,autoRotateSpeed:.45});
+Object.assign(controls,{enableDamping:true,dampingFactor:.06,enablePan:false,rotateSpeed:.45,zoomSpeed:.6,minDistance:1.75,maxDistance:7,autoRotate:false,autoRotateSpeed:.45});
 controls.enabled=false;
 
 const globe=new THREE.Group(); scene.add(globe);
 const AMBER=new THREE.Color('#ffb86b');
+const sun={v:new THREE.Vector3(1,0,0),ll:{lat:0,lon:0}};
+function updateSun(){sun.ll=subsolar();sun.v.copy(toVec(sun.ll.lat,sun.ll.lon))}
+updateSun(); setInterval(updateSun,30000);
 
-// iç küre (arkadaki noktaları gizler)
-const occ=new THREE.Mesh(new THREE.SphereGeometry(.995,64,64),new THREE.MeshBasicMaterial({color:0x070a14}));
+// iç küre: arkadaki noktaları gizler, gündüz tarafı hafif aydınlık
+const occ=new THREE.Mesh(new THREE.SphereGeometry(.995,64,64),new THREE.ShaderMaterial({
+  uniforms:{uSun:{value:sun.v}},
+  vertexShader:`varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform vec3 uSun;varying vec3 vP;void main(){float d=smoothstep(-.15,.35,dot(normalize(vP),uSun));gl_FragColor=vec4(mix(vec3(.014,.018,.04),vec3(.04,.055,.12),d),1.);}`}));
 globe.add(occ);
 
-// atmosfer parıltısı
+// atmosfer
 const atmo=new THREE.Mesh(new THREE.SphereGeometry(1,64,64),new THREE.ShaderMaterial({
   uniforms:{uColor:{value:new THREE.Color('#5b7cff')},uI:{value:0}},
   vertexShader:`varying vec3 vN;varying vec3 vP;void main(){vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vP=mv.xyz;gl_Position=projectionMatrix*mv;}`,
@@ -271,35 +335,75 @@ const atmo=new THREE.Mesh(new THREE.SphereGeometry(1,64,64),new THREE.ShaderMate
 atmo.scale.setScalar(1.2); scene.add(atmo);
 
 // yıldızlar
-{const n=1800,pos=new Float32Array(n*3);for(let i=0;i<n;i++){const v=new THREE.Vector3().randomDirection().multiplyScalar(30+Math.random()*40);pos.set([v.x,v.y,v.z],i*3)}
+const stars=(()=>{const n=2000,pos=new Float32Array(n*3);for(let i=0;i<n;i++){const v=new THREE.Vector3().randomDirection().multiplyScalar(30+Math.random()*40);pos.set([v.x,v.y,v.z],i*3)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
- scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xaab4ff,size:.09,transparent:true,opacity:.55,depthWrite:false})))}
+ const p=new THREE.Points(g,new THREE.PointsMaterial({color:0xaab4ff,size:.09,transparent:true,opacity:.55,depthWrite:false}));scene.add(p);return p})();
 
-/* ---------- noktalı kara parçaları ---------- */
+/* ---------- noktalı kara + ziyaret edilen ülkeler + gece/gündüz ---------- */
 const dotMat=new THREE.ShaderMaterial({
-  uniforms:{uProg:{value:0},uTime:{value:0},uSize:{value:7.5*renderer.getPixelRatio()},uColor:{value:new THREE.Color('#c9d3ff')}},
-  vertexShader:`attribute float aDelay;attribute float aRand;uniform float uProg;uniform float uTime;uniform float uSize;varying float vA;
+  uniforms:{uProg:{value:0},uTime:{value:0},uSize:{value:7.5*renderer.getPixelRatio()},uColor:{value:new THREE.Color('#c9d3ff')},uNight:{value:new THREE.Color('#4a5687')},
+    uAmber:{value:AMBER.clone()},uSun:{value:sun.v},uFocus:{value:-1},uVisit:{value:0}},
+  vertexShader:`attribute float aDelay;attribute float aRand;attribute float aC;
+    uniform float uProg;uniform float uTime;uniform float uSize;uniform vec3 uSun;uniform float uFocus;uniform float uVisit;
+    uniform vec3 uColor;uniform vec3 uNight;uniform vec3 uAmber;
+    varying float vA;varying vec3 vCol;
     void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;
-      float a=smoothstep(aDelay,aDelay+.12,uProg);float tw=.55+.45*sin(uTime*1.3+aRand*60.);
-      vA=a*(.45+.55*tw);gl_PointSize=uSize*(.5+.5*a)/-mv.z;}`,
-  fragmentShader:`uniform vec3 uColor;varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(uColor,smoothstep(.5,.15,d)*vA);}`,
+      float a=smoothstep(aDelay,aDelay+.12,uProg);
+      float tw=.55+.45*sin(uTime*1.3+aRand*60.);
+      float day=smoothstep(-.12,.22,dot(normalize(position),uSun));
+      float vis=step(-.5,aC)*uVisit;
+      float foc=vis*(1.-step(.5,abs(aC-uFocus)));
+      vec3 col=mix(uNight,uColor,day);
+      col=mix(col,uAmber*(.65+.35*day),vis*.9);
+      col=mix(col,vec3(1.,.9,.72),foc*.55);
+      vCol=col;
+      vA=a*((.4+.6*tw)*(.5+.5*day)+vis*.35+foc*.3);
+      gl_PointSize=uSize*(1.+vis*.3+foc*.35+foc*.15*sin(uTime*3.+aRand*20.))*(.5+.5*a)/-mv.z;}`,
+  fragmentShader:`varying vec3 vCol;varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(vCol,smoothstep(.5,.15,d)*min(vA,1.));}`,
   transparent:true,depthWrite:false});
-function buildDots(img){
+
+function countryPolys(topo){
+  if(!topo||!topo.objects||!topo.objects.countries) return [];
+  const [sx,sy]=topo.transform.scale,[tx,ty]=topo.transform.translate;
+  const arcs=topo.arcs.map(a=>{let x=0,y=0;return a.map(p=>{x+=p[0];y+=p[1];return [x*sx+tx,y*sy+ty]})});
+  const ringOf=ids=>{const out=[];ids.forEach((i,k)=>{const a=i<0?arcs[~i].slice().reverse():arcs[i];a.forEach((p,j)=>{if(k&&!j)return;out.push(p)})});return out};
+  const res=[];
+  topo.objects.countries.geometries.forEach(g=>{
+    const name=g.properties&&g.properties.name; const ci=COUNTRIES.findIndex(c=>EN[c.name]===name); if(ci<0) return;
+    const polys=g.type==='Polygon'?[g.arcs]:g.type==='MultiPolygon'?g.arcs:[];
+    polys.forEach(pa=>{
+      const rings=pa.map(ringOf); let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+      rings[0].forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});
+      if(x1-x0>180) return;                       // 180. meridyeni kesen parçalar
+      if(name==='France'&&x1<-20) return;           // Fransız Guyanası
+      res.push({ci,bb:[x0,y0,x1,y1],rings});
+    });
+  });
+  return res;
+}
+function inRing(x,y,r){let ins=false;for(let i=0,j=r.length-1;i<r.length;j=i++){const xi=r[i][0],yi=r[i][1],xj=r[j][0],yj=r[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))ins=!ins}return ins}
+function countryAt(lon,lat,polys){for(const p of polys){const b=p.bb;if(lon<b[0]||lon>b[2]||lat<b[1]||lat>b[3])continue;if(inRing(lon,lat,p.rings[0])&&!p.rings.slice(1).some(h=>inRing(lon,lat,h)))return p.ci}return -1}
+
+function buildDots(img,topo){
   let data=null,W=0,H=0;
   if(img){W=1024;H=512;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(img,0,0,W,H);
     try{data=cx.getImageData(0,0,W,H).data}catch(e){data=null}}
-  const N=data?(mobile()?42000:70000):9000, gold=Math.PI*(3-Math.sqrt(5)), pos=[],dl=[],rd=[];
+  const polys=countryPolys(topo);
+  const N=data?(mobile()?42000:72000):9000, gold=Math.PI*(3-Math.sqrt(5)), pos=[],dl=[],rd=[],cs=[];
   for(let i=0;i<N;i++){
     const y=1-(i/(N-1))*2, r=Math.sqrt(1-y*y), th=gold*i, v=new THREE.Vector3(Math.cos(th)*r,y,Math.sin(th)*r);
     const {lat,lon}=toLatLon(v);
-    if(data){const px=Math.min(W-1,Math.floor((lon+180)/360*W)),py=Math.min(H-1,Math.floor((90-lat)/180*H));if(data[(py*W+px)*4]>110)continue}
-    pos.push(v.x,v.y,v.z); dl.push(((lon+180)/360)*.55+Math.random()*.3); rd.push(Math.random());
+    const ci=polys.length?countryAt(lon,lat,polys):-1;
+    if(data&&ci<0){const px=Math.min(W-1,Math.floor((lon+180)/360*W)),py=Math.min(H-1,Math.floor((90-lat)/180*H));if(data[(py*W+px)*4]>110)continue}
+    pos.push(v.x,v.y,v.z); dl.push(((lon+180)/360)*.55+Math.random()*.3); rd.push(Math.random()); cs.push(ci);
   }
   const g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   g.setAttribute('aDelay',new THREE.Float32BufferAttribute(dl,1));
   g.setAttribute('aRand',new THREE.Float32BufferAttribute(rd,1));
+  g.setAttribute('aC',new THREE.Float32BufferAttribute(cs,1));
   globe.add(new THREE.Points(g,dotMat));
+  return polys.length>0;
 }
 
 /* ---------- yörünge halkaları ---------- */
@@ -314,19 +418,22 @@ const moon=new THREE.Mesh(new THREE.SphereGeometry(.018,16,16),new THREE.MeshBas
 const moon2=new THREE.Mesh(new THREE.SphereGeometry(.012,16,16),new THREE.MeshBasicMaterial({color:AMBER})); orbitC.add(moon2);
 const rings=[orbitA,orbitB,orbitC].map(g=>g.children[0]);
 
-/* ---------- yörüngedeki polaroidler ---------- */
+/* ---------- doku önbelleği ---------- */
 const texL=new THREE.TextureLoader(); texL.setCrossOrigin('anonymous');
+const texCache=new Map();
+const getTex=(id,w=420)=>{const k=id+'@'+w;if(!texCache.has(k)){const t=texL.load(U(id,w));t.colorSpace=THREE.SRGBColorSpace;texCache.set(k,t)}return texCache.get(k)};
+
+/* ---------- yörüngedeki polaroidler ---------- */
 const cardCities=[12,6,9,4,14,0,11,2,7,13];
 const cards=[];
 const frameGeo=new THREE.PlaneGeometry(.25,.31), photoGeo=new THREE.PlaneGeometry(.215,.235);
 cardCities.forEach((ci,k)=>{
   const g=new THREE.Group();
   const fr=new THREE.Mesh(frameGeo,new THREE.MeshBasicMaterial({color:0xf3efe6,transparent:true,opacity:0}));
-  const tex=texL.load(U(C[ci].img[0],420)); tex.colorSpace=THREE.SRGBColorSpace;
-  const ph=new THREE.Mesh(photoGeo,new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:0}));
+  const ph=new THREE.Mesh(photoGeo,new THREE.MeshBasicMaterial({map:getTex(C[ci].img[0]),transparent:true,opacity:0}));
   ph.position.set(0,.022,.001); g.add(fr,ph);
-  g.userData={ci,a:k/cardCities.length*Math.PI*2,s:0,hs:1};
-  g.scale.setScalar(0.001);
+  g.userData={ci,a:k/cardCities.length*Math.PI*2,s:0,hs:1,op:0,fo:1};
+  g.scale.setScalar(.001);
   fr.userData.card=g; ph.userData.card=g;
   orbitB.add(g); cards.push(g);
 });
@@ -336,18 +443,18 @@ const markers=[], hits=[];
 const coreGeo=new THREE.SphereGeometry(.011,16,16), ringGeo=new THREE.RingGeometry(.018,.023,48), hitGeo=new THREE.SphereGeometry(.05,8,8);
 const hitMat=new THREE.MeshBasicMaterial({visible:false});
 C.forEach((c,i)=>{
-  const n=toVec(c.lat,c.lon), m=new THREE.Group();
-  const spike=new THREE.Line(new THREE.BufferGeometry().setFromPoints([n.clone(),n.clone().multiplyScalar(1.055)]),new THREE.LineBasicMaterial({color:AMBER,transparent:true,opacity:.7}));
-  const core=new THREE.Mesh(coreGeo,new THREE.MeshBasicMaterial({color:AMBER})); core.position.copy(n).multiplyScalar(1.055);
+  const n=toVec(c.lat,c.lon), m=new THREE.Group(), h=1.04+c.img.length*.012;   // fotoğraf sayısı arttıkça direk uzar
+  const spike=new THREE.Line(new THREE.BufferGeometry().setFromPoints([n.clone(),n.clone().multiplyScalar(h)]),new THREE.LineBasicMaterial({color:AMBER,transparent:true,opacity:.7}));
+  const core=new THREE.Mesh(coreGeo,new THREE.MeshBasicMaterial({color:AMBER,transparent:true})); core.position.copy(n).multiplyScalar(h);
   const halo=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:AMBER,transparent:true,side:THREE.DoubleSide,depthWrite:false}));
   halo.position.copy(n).multiplyScalar(1.002); halo.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),n);
   const hit=new THREE.Mesh(hitGeo,hitMat); hit.position.copy(n).multiplyScalar(1.04); hit.userData.ci=i;
   m.add(spike,core,halo,hit); m.scale.setScalar(.001); globe.add(m);
-  markers.push({g:m,core,halo,n,phase:Math.random()*Math.PI*2}); hits.push(hit);
+  markers.push({g:m,core,halo,spike,n,phase:Math.random(),f:1}); hits.push(hit);
 });
 
-/* ---------- rota yayları + kuyruklu yıldız ---------- */
-const arcs=[]; const route=[];
+/* ---------- rota yayları, kuyruklu yıldız, yolcu ---------- */
+const arcs=[], arcPts=[], route=[];
 for(let i=0;i<C.length-1;i++){
   const a=toVec(C[i].lat,C[i].lon,1.003), b=toVec(C[i+1].lat,C[i+1].lon,1.003);
   const d=a.distanceTo(b), mid=a.clone().add(b);
@@ -355,13 +462,45 @@ for(let i=0;i<C.length-1;i++){
   mid.normalize().multiplyScalar(1+Math.min(d,1.5)*.32);
   const pts=new THREE.QuadraticBezierCurve3(a,mid,b).getPoints(80);
   const g=new THREE.BufferGeometry().setFromPoints(pts); g.setDrawRange(0,0);
-  const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:AMBER,transparent:true,opacity:.45}));
-  globe.add(l); arcs.push(l); route.push(...pts);
+  const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:AMBER,transparent:true,opacity:.42}));
+  globe.add(l); arcs.push(l); arcPts.push(pts); route.push(...pts);
 }
-const comet=new THREE.Mesh(new THREE.SphereGeometry(.014,16,16),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0}));
+const comet=new THREE.Mesh(new THREE.SphereGeometry(.012,16,16),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0}));
 globe.add(comet);
 const trailN=26, trailG=new THREE.BufferGeometry(); trailG.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(trailN*3),3));
 const trail=new THREE.Line(trailG,new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:0})); globe.add(trail);
+const traveler=new THREE.Mesh(new THREE.SphereGeometry(.02,16,16),new THREE.MeshBasicMaterial({color:0xfff1dc,transparent:true,opacity:0})); globe.add(traveler);
+const travGlow=new THREE.Mesh(new THREE.SphereGeometry(.05,16,16),new THREE.MeshBasicMaterial({color:AMBER,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false})); traveler.add(travGlow);
+function travel(from,to){
+  if(from<0||Math.abs(from-to)!==1) return;
+  const ai=Math.min(from,to), pts=arcPts[ai], rev=to<from, l=arcs[ai];
+  tween({dur:1.75,e:ease.io,up:k=>{const idx=Math.round((rev?1-k:k)*(pts.length-1));traveler.position.copy(pts[idx]);const s=Math.sin(k*Math.PI);traveler.material.opacity=s;travGlow.material.opacity=s*.5;l.material.opacity=.42+.58*s},
+    done:()=>{traveler.material.opacity=0;travGlow.material.opacity=0}});
+}
+
+/* ---------- seçilen şehirden havalanan polaroidler ---------- */
+const burst=new THREE.Group(); scene.add(burst);
+const bFrameGeo=new THREE.PlaneGeometry(.17,.21), bPhotoGeo=new THREE.PlaneGeometry(.148,.16);
+let burstItems=[]; const zAxis=new THREE.Vector3(0,0,1), rollQ=new THREE.Quaternion();
+function clearBurst(){
+  burstItems.forEach(b=>{const s0=b.s;b.dying=true;tween({dur:.45,up:k=>{b.s=s0*(1-k)},done:()=>burst.remove(b.g)})});
+  burstItems=burstItems.filter(b=>!b.dying);
+}
+function showBurst(i){
+  clearBurst();
+  const c=C[i], n=toVec(c.lat,c.lon), east=new THREE.Vector3(0,1,0).cross(n).normalize(), north=n.clone().cross(east).normalize(), m=c.img.length;
+  c.img.forEach((id,k)=>{
+    const off=k-(m-1)/2, g=new THREE.Group();
+    const fr=new THREE.Mesh(bFrameGeo,new THREE.MeshBasicMaterial({color:0xf3efe6}));
+    const ph=new THREE.Mesh(bPhotoGeo,new THREE.MeshBasicMaterial({map:getTex(id,500)})); ph.position.set(0,.013,.001);
+    g.add(fr,ph); fr.userData.burst={ci:i,k}; ph.userData.burst={ci:i,k};
+    const from=n.clone().multiplyScalar(1.06), to=n.clone().multiplyScalar(1.17).addScaledVector(east,off*.19).addScaledVector(north,.13-Math.abs(off)*.035);
+    g.position.copy(from); g.scale.setScalar(.001); burst.add(g);
+    const item={g,s:0,hs:1,roll:-off*.15+(Math.random()-.5)*.06,bob:Math.random()*6,dying:false};
+    g.userData.item=item; burstItems.push(item);
+    tween({dur:1.3,delay:1+k*.13,e:ease.back,up:v=>{if(item.dying)return;g.position.lerpVectors(from,to,v);item.s=v}});
+  });
+}
 
 /* ======================= HTML ARAYÜZ ======================= */
 // ülke listesi
@@ -370,60 +509,110 @@ $('#clist').innerHTML=COUNTRIES.map(co=>`<li class="co" data-c="${co.name}"><but
 $$('.co__h').forEach(b=>b.addEventListener('click',()=>focusCountry(b.parentElement.dataset.c)));
 $$('.co__cities button').forEach(b=>b.addEventListener('click',()=>{stopPlay();selectCity(+b.dataset.i)}));
 
+// seri filtreleri
+$('#chips').innerHTML=SERIES.map((s,k)=>`<button class="${k?'':'on'}" data-s="${s}">${s}</button>`).join('');
+let serie='Tümü';
+const inSerie=i=>serie==='Tümü'||C[i].serie===serie;
+$$('#chips button').forEach(b=>b.addEventListener('click',()=>setSerie(b.dataset.s)));
+
 // zaman çizgisi
 const tl=$('#tl'); let lastYr='';
 C.forEach((c,i)=>{const x=(i/(C.length-1))*100;const d=document.createElement('button');d.className='tl__dot';d.style.left=x+'%';d.innerHTML=`<span class="mono">${c.city}</span>`;d.addEventListener('click',()=>{stopPlay();selectCity(i)});tl.appendChild(d);
   const yr=c.date.split(' ')[1]; if(yr!==lastYr){const y=document.createElement('span');y.className='tl__yr mono';y.style.left=x+'%';y.textContent=yr;tl.appendChild(y);lastYr=yr}});
 const tlDots=$$('.tl__dot',tl);
 
-// etiketler
+// etiketler (üzerine gelince küçük fotoğraf açılır)
 const labelsEl=$('#labels');
-const labs=C.map(c=>{const d=document.createElement('div');d.className='lab';d.innerHTML=`<div><b>${c.city}</b><span class="mono">${c.cc} · ${c.date}</span></div>`;labelsEl.appendChild(d);return d});
+const labs=C.map(c=>{const d=document.createElement('div');d.className='lab';d.innerHTML=`<div><span class="th"><img src="${U(c.img[0],120)}" alt=""></span><b>${c.city}</b><span class="mono">${c.cc} · ${c.date}</span></div>`;labelsEl.appendChild(d);return d});
+
+// arama
+const q=$('#q'), qres=$('#qres'); let qAct=0, qList=[];
+function runSearch(){
+  const s=norm(q.value.trim()); if(!s){qres.classList.remove('on');qList=[];return}
+  qList=C.map((c,i)=>i).filter(i=>norm(C[i].city).includes(s)||norm(C[i].country).includes(s)||norm(C[i].serie).includes(s)).slice(0,7); qAct=0;
+  qres.innerHTML=qList.length?qList.map((i,k)=>`<li><button class="${k?'':'act'}" data-i="${i}">${C[i].city}<span class="mono">${C[i].country}</span></button></li>`).join(''):`<li><button disabled>Sonuç yok<span class="mono">—</span></button></li>`;
+  qres.classList.add('on');
+  $$('button[data-i]',qres).forEach(b=>b.addEventListener('mousedown',e=>{e.preventDefault();pickSearch(+b.dataset.i)}));
+}
+function pickSearch(i){q.value='';qres.classList.remove('on');q.blur();stopPlay();selectCity(i)}
+q.addEventListener('input',runSearch);
+q.addEventListener('blur',()=>setTimeout(()=>qres.classList.remove('on'),120));
+q.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!qList.length)return;qAct=(qAct+(e.key==='ArrowDown'?1:-1)+qList.length)%qList.length;$$('button',qres).forEach((b,k)=>b.classList.toggle('act',k===qAct))}
+  if(e.key==='Enter'&&qList.length) pickSearch(qList[qAct]);
+  if(e.key==='Escape'){q.value='';qres.classList.remove('on');q.blur()}
+  e.stopPropagation();
+});
 
 /* ======================= ETKİLEŞİM ======================= */
-let selected=-1, hovered=-1, hoveredCard=null, focusC=null, flyTw=null, flying=false, resumeT=null;
-function fly(dir,dist,dur=1.8){
+let selected=-1, prevSel=-1, hovered=-1, hoveredCard=null, hoveredBurst=null, focusSet=new Set(), flyTw=null, flying=false, resumeT=null;
+function fly(dir,dist,dur=1.8,after){
   flyTw&&(flyTw.dead=true);
   const f=camera.position.clone().normalize(), d0=camera.position.length(), to=dir.clone().normalize();
   const q=new THREE.Quaternion().setFromUnitVectors(f,to), qi=new THREE.Quaternion(), qq=new THREE.Quaternion();
   flying=true; controls.enabled=false; controls.autoRotate=false; clearTimeout(resumeT);
   flyTw=tween({dur,e:ease.io,up:k=>{qq.slerpQuaternions(qi,q,k);camera.position.copy(f).applyQuaternion(qq).multiplyScalar(d0+(dist-d0)*k);camera.lookAt(0,0,0)},
-    done:()=>{flying=false;controls.enabled=true;controls.update()}});
+    done:()=>{flying=false;controls.enabled=true;controls.update();after&&after()}});
 }
+function centroid(ids){const v=new THREE.Vector3();ids.forEach(i=>v.add(toVec(C[i].lat,C[i].lon)));const n=v.clone().normalize();let sp=0;ids.forEach(i=>sp=Math.max(sp,toVec(C[i].lat,C[i].lon).distanceTo(n)));return {v,sp}}
 function selectCity(i){
-  selected=i; focusC=C[i].country; const c=C[i];
+  prevSel=selected; selected=i; const c=C[i];
+  focusSet=new Set(COUNTRIES[cIdx(c.country)].cities);
+  dotMat.uniforms.uFocus.value=cIdx(c.country);
   fly(toVec(c.lat,c.lon),mobile()?3.6:2.55);
+  travel(prevSel,i); showBurst(i);
   renderPanel(i); document.body.classList.add('panel'); $('#pn').setAttribute('aria-hidden','false');
   $$('.co').forEach(li=>li.classList.toggle('open',li.dataset.c===c.country));
   $$('.co__cities button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
   tlDots.forEach((d,k)=>{d.classList.toggle('on',k===i);d.classList.toggle('done',k<i)});
   $('#tlFill').style.width=(i/(C.length-1)*100)+'%';
+  history.replaceState(null,'',`#durak/${i+1}`);
 }
 function focusCountry(name){
-  stopPlay(); const co=COUNTRIES.find(c=>c.name===name); const open=!$(`.co[data-c="${name}"]`).classList.contains('open');
+  stopPlay(); const co=COUNTRIES[cIdx(name)]; const open=!$(`.co[data-c="${name}"]`).classList.contains('open');
   $$('.co').forEach(li=>li.classList.toggle('open',open&&li.dataset.c===name));
-  focusC=open?name:null; if(!open){resumeAuto();return}
-  const v=new THREE.Vector3(); co.cities.forEach(i=>v.add(toVec(C[i].lat,C[i].lon)));
-  let spread=0; co.cities.forEach(i=>spread=Math.max(spread,toVec(C[i].lat,C[i].lon).distanceTo(v.clone().normalize())));
-  fly(v,(mobile()?4.2:2.9)+spread*1.6);
+  if(!open){focusSet=new Set();dotMat.uniforms.uFocus.value=-1;resumeAuto();return}
+  focusSet=new Set(co.cities); dotMat.uniforms.uFocus.value=cIdx(name);
+  const {v,sp}=centroid(co.cities); fly(v,(mobile()?4.2:2.9)+sp*1.6);
+}
+function setSerie(s){
+  serie=s; stopPlay();
+  $$('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+  tlDots.forEach((d,k)=>d.classList.toggle('off',!inSerie(k)));
+  $$('.co__cities button').forEach(b=>b.classList.toggle('off',!inSerie(+b.dataset.i)));
+  dotMat.uniforms.uFocus.value=-1;
+  if(s==='Tümü'){focusSet=new Set();fly(camera.position,baseDist(),1.4);resumeAuto();return}
+  const ids=C.map((c,i)=>i).filter(inSerie); focusSet=new Set(ids);
+  const {v,sp}=centroid(ids); fly(v.length()<.2?camera.position:v,Math.min(4.6,(mobile()?4.4:3)+sp*1.2));
 }
 function closePanel(){
-  if(selected<0) return; selected=-1; focusC=null; document.body.classList.remove('panel'); $('#pn').setAttribute('aria-hidden','true');
+  if(selected<0) return; prevSel=selected; selected=-1; focusSet=new Set(); dotMat.uniforms.uFocus.value=-1;
+  document.body.classList.remove('panel'); $('#pn').setAttribute('aria-hidden','true');
+  clearBurst();
   $$('.co__cities button').forEach(b=>b.classList.remove('on'));
   tlDots.forEach(d=>d.classList.remove('on'));
+  history.replaceState(null,'',location.pathname+location.search);
   fly(camera.position,baseDist(),1.4); resumeAuto();
 }
 function resumeAuto(){clearTimeout(resumeT);resumeT=setTimeout(()=>{if(selected<0&&!playing)controls.autoRotate=true},3500)}
 $('#pnX').addEventListener('click',()=>{stopPlay();closePanel()});
 
+// panel
+const fmtTime=tz=>{try{return new Intl.DateTimeFormat('tr-TR',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date())}catch(e){return '—'}};
+const isDay=c=>toVec(c.lat,c.lon).dot(sun.v)>0;
 function renderPanel(i){
   const c=C[i], p=(i-1+C.length)%C.length, n=(i+1)%C.length;
+  const km=Math.round(haversine(C[HOME],c)).toLocaleString('tr-TR');
   $('#pnIdx').textContent=`Durak ${pad(i+1)} / ${pad(C.length)}`;
   const body=$('#pnBody');
   body.innerHTML=`
     <div class="pn__cc mono" style="--k:0">${c.cc} · ${c.country}</div>
     <h2 style="--k:1">${c.city}</h2>
-    <div class="pn__meta mono" style="--k:2"><div><span>Tarih</span><b>${c.date}</b></div><div><span>Seri</span><b>${c.serie}</b></div><div style="grid-column:1/-1"><span>Koordinat</span><b>${fmtLL(c.lat,c.lon)}</b></div></div>
+    <div class="pn__meta mono" style="--k:2">
+      <div><span>Tarih</span><b>${c.date}</b></div><div><span>Seri</span><b>${c.serie}</b></div>
+      <div><span>Şu an orada</span><b><span id="pnTime" style="display:inline;color:var(--fg);margin:0">${fmtTime(c.tz)}</span> · ${isDay(c)?'gündüz':'gece'}</b></div>
+      <div><span>${i===HOME?'Başlangıç':'Ankara’ya uzaklık'}</span><b>${i===HOME?'Ev':km+' km'}</b></div>
+      <div style="grid-column:1/-1"><span>Koordinat</span><b>${fmtLL(c.lat,c.lon)}</b></div></div>
     <p class="pn__note" style="--k:3">${c.note}</p>
     <div class="pn__ph" style="--k:4">${c.img.map((id,k)=>`<button data-k="${k}" style="--k:${k}"><img src="${U(id,k?600:1000)}" alt="${c.city} ${k+1}"></button>`).join('')}</div>
     <div class="pn__nav mono" style="--k:5"><button data-go="${p}">← Önceki durak<small>${C[p].city}</small></button><button data-go="${n}">Sonraki durak →<small>${C[n].city}</small></button></div>`;
@@ -431,14 +620,20 @@ function renderPanel(i){
   $$('.pn__nav button',body).forEach(b=>b.addEventListener('click',()=>{stopPlay();selectCity(+b.dataset.go)}));
   $('#pn').scrollTop=0;
 }
+setInterval(()=>{const t=$('#pnTime');if(t&&selected>=0)t.textContent=fmtTime(C[selected].tz)},1000);
+$('#share').addEventListener('click',async()=>{
+  const url=location.href; let ok=true;
+  try{await navigator.clipboard.writeText(url)}catch(e){ok=false}
+  const t=$('#toast'); t.textContent=ok?'Link kopyalandı':url; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),ok?1800:4000);
+});
 
 // rota oynatma
 let playing=false, playT=null, playI=0;
-function playStep(){ if(!playing) return; selectCity(playI); playI=(playI+1)%C.length; playT=setTimeout(playStep,4200) }
+function playStep(){ if(!playing) return; selectCity(playI); playI=(playI+1)%C.length; playT=setTimeout(playStep,4600) }
 function stopPlay(){ if(!playing) return; playing=false; clearTimeout(playT); $('#play').classList.remove('on'); $('#play span').textContent='Rotayı oynat' }
 $('#play').addEventListener('click',()=>{ if(playing){stopPlay();return} playing=true; $('#play').classList.add('on'); $('#play span').textContent='Durdur'; playI=selected>=0?(selected+1)%C.length:0; playStep() });
 
-// işaretçi: üzerine gelme + tıklama
+// işaretçi
 const ray=new THREE.Raycaster(), ndc=new THREE.Vector2(); let pMoved=false, downX=0, downY=0, ptr={x:-9999,y:-9999};
 const cv=renderer.domElement;
 cv.addEventListener('pointermove',e=>{ptr={x:e.clientX,y:e.clientY};pMoved=true});
@@ -447,100 +642,121 @@ cv.addEventListener('pointerdown',e=>{downX=e.clientX;downY=e.clientY;stopPlay()
 cv.addEventListener('pointerup',e=>{
   if(Math.hypot(e.clientX-downX,e.clientY-downY)>6){if(selected<0)resumeAuto();return}
   const h=pick(e.clientX,e.clientY);
-  if(h&&h.ci!==undefined) selectCity(h.ci);
+  if(h&&h.burst) openLB(C[h.burst.ci].img,h.burst.k);
+  else if(h&&h.ci!==undefined) selectCity(h.ci);
   else if(selected<0) resumeAuto();
 });
 function pick(x,y){
   const r=cv.getBoundingClientRect(); ndc.set(((x-r.left)/r.width)*2-1,-((y-r.top)/r.height)*2+1);
   ray.setFromCamera(ndc,camera);
-  const list=[occ,...hits,...cards.flatMap(c=>c.children)];
+  const list=[occ,...hits,...cards.flatMap(c=>c.children),...burstItems.flatMap(b=>b.g.children)];
   const it=ray.intersectObjects(list,false)[0];
   if(!it||it.object===occ) return null;
-  if(it.object.userData.card) return {ci:it.object.userData.card.userData.ci,card:it.object.userData.card};
-  return {ci:it.object.userData.ci};
+  const u=it.object.userData;
+  if(u.burst) return {burst:u.burst,item:burstItems.find(b=>b.g===it.object.parent)};
+  if(u.card) return {ci:u.card.userData.ci,card:u.card};
+  return {ci:u.ci};
 }
 
 /* ======================= AÇILIŞ ======================= */
 let started=false;
-function start(img){
+function start(img,topo){
   if(started) return; started=true;
-  buildDots(img);
+  const hasCountries=buildDots(img,topo);
   document.body.classList.add('ready');
-  tween({dur:3.2,delay:.2,e:t=>t,up:k=>dotMat.uniforms.uProg.value=k*1.25});
-  tween({dur:2.4,delay:.1,up:k=>{atmo.material.uniforms.uI.value=k;globe.rotation.y=(1-k)*-1.1;globe.scale.setScalar(.75+.25*k)}});
+  fly(toVec(32,18),baseDist(),3.4,()=>resumeAuto());
+  tween({dur:3.2,delay:.2,e:ease.lin,up:k=>dotMat.uniforms.uProg.value=k*1.25});
+  if(hasCountries) tween({dur:1.6,delay:3,up:k=>dotMat.uniforms.uVisit.value=k});
+  tween({dur:2.6,delay:.1,up:k=>{atmo.material.uniforms.uI.value=k;globe.rotation.y=(1-k)*-1.1}});
   rings.forEach((l,k)=>tween({dur:1.6,delay:1+k*.25,up:v=>l.material.opacity=l.userData.op*v}));
-  markers.forEach((m,k)=>tween({dur:.9,delay:1.6+k*.07,e:ease.back,up:v=>m.g.scale.setScalar(Math.max(.001,v))}));
-  arcs.forEach((l,k)=>tween({dur:.55,delay:2+k*.18,e:t=>t,up:v=>l.geometry.setDrawRange(0,Math.floor(v*81))}));
-  cards.forEach((c,k)=>tween({dur:1.2,delay:2.2+k*.1,e:ease.back,up:v=>{c.userData.s=v;c.children.forEach(m=>m.material.opacity=Math.min(1,v))}}));
-  tween({dur:1,delay:2+arcs.length*.18,up:v=>{comet.material.opacity=v;trail.material.opacity=v*.6}});
-  tween({dur:2.6,delay:.6,up:v=>{$$('[data-n]').forEach(b=>{const t={countries:COUNTRIES.length,cities:C.length,km:totalKm}[b.dataset.n];b.textContent=Math.round(t*v).toLocaleString('tr-TR')})}});
-  setTimeout(()=>{controls.enabled=true},1200);
-  if(location.hash.startsWith('#durak/')){const i=+location.hash.split('/')[1]-1;if(C[i])setTimeout(()=>selectCity(i),2600)}
+  markers.forEach((m,k)=>tween({dur:.9,delay:1.8+k*.07,e:ease.back,up:v=>m.g.scale.setScalar(Math.max(.001,v))}));
+  arcs.forEach((l,k)=>tween({dur:.55,delay:2.2+k*.18,e:ease.lin,up:v=>l.geometry.setDrawRange(0,Math.floor(v*81))}));
+  cards.forEach((c,k)=>tween({dur:1.2,delay:2.4+k*.1,e:ease.back,up:v=>{c.userData.s=v;c.userData.op=Math.min(1,v)}}));
+  tween({dur:1,delay:2.2+arcs.length*.18,up:v=>{comet.material.opacity=v;trail.material.opacity=v*.6}});
+  const T={countries:COUNTRIES.length,cities:C.length,km:totalKm,pct:COUNTRIES.length/195*100};
+  tween({dur:2.6,delay:.6,up:v=>{$$('[data-n]').forEach(b=>{const k=b.dataset.n,x=T[k]*v;b.textContent=k==='pct'?x.toLocaleString('tr-TR',{minimumFractionDigits:1,maximumFractionDigits:1}):Math.round(x).toLocaleString('tr-TR')})}});
+  const m=location.hash.match(/^#durak\/(\d+)/); if(m&&C[+m[1]-1]) setTimeout(()=>selectCity(+m[1]-1),3600);
 }
-const mask=new Image(); mask.crossOrigin='anonymous';
-mask.onload=()=>start(mask); mask.onerror=()=>start(null);
-mask.src='https://unpkg.com/three-globe@2.31.0/example/img/earth-water.png';
-setTimeout(()=>{if(!started){$('#bootTxt').textContent='Harita yüklenemedi, basit küre gösteriliyor';setTimeout(()=>start(null),900)}},9000);
+const maskP=new Promise(res=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>res(im);im.onerror=()=>res(null);im.src='https://unpkg.com/three-globe@2.31.0/example/img/earth-water.png'});
+const topoP=fetch('https://unpkg.com/world-atlas@2.0.2/countries-110m.json').then(r=>r.ok?r.json():null).catch(()=>null);
+Promise.all([maskP,topoP]).then(([im,topo])=>start(im,topo));
+setTimeout(()=>{if(!started){$('#bootTxt').textContent='Harita yüklenemedi, basit küre gösteriliyor';setTimeout(()=>start(null,null),900)}},10000);
 
 /* ======================= DÖNGÜ ======================= */
 const clock=new THREE.Clock(), tmpQ=new THREE.Quaternion(), tmpV=new THREE.Vector3(), camDir=new THREE.Vector3();
-let cometU=0;
+let cometU=0, hudT=0;
 function loop(now){
   const dt=Math.min(clock.getDelta(),.05), t=clock.elapsedTime;
   runTweens(now);
   dotMat.uniforms.uTime.value=t;
   if(!flying) controls.update(dt);
   camDir.copy(camera.position).normalize();
+  const camLen=camera.position.length();
 
-  // halkalar ve uydular
   orbitA.rotation.y+=dt*.05; orbitC.rotation.y-=dt*.03; orbitB.rotation.y+=dt*.025;
   moon.position.set(Math.cos(t*.4)*1.32,0,Math.sin(t*.4)*1.32);
   moon2.position.set(Math.cos(-t*.22)*2.35,0,Math.sin(-t*.22)*2.35);
+  stars.rotation.y+=dt*.004;
 
-  // polaroidler: kameraya dönük kalsın
+  // yörünge polaroidleri
   orbitB.getWorldQuaternion(tmpQ).invert().multiply(camera.quaternion);
   cards.forEach(c=>{
-    const a=c.userData.a, R=1.78; c.position.set(Math.cos(a)*R,Math.sin(a*3+t*.6)*.03,Math.sin(a)*R);
+    const u=c.userData, a=u.a, R=1.78; c.position.set(Math.cos(a)*R,Math.sin(a*3+t*.6)*.03,Math.sin(a)*R);
     c.quaternion.copy(tmpQ);
-    const target=(hoveredCard===c?1.35:1)*(selected>=0&&c.userData.ci===selected?1.25:1);
-    c.userData.hs+=(target-c.userData.hs)*.12;
-    c.scale.setScalar(Math.max(.001,c.userData.s*c.userData.hs));
+    const tgt=(hoveredCard===c?1.35:1)*(selected>=0&&u.ci===selected?1.25:1)*(inSerie(u.ci)?1:.6);
+    u.hs+=(tgt-u.hs)*.12; u.fo+=((inSerie(u.ci)?1:.25)-u.fo)*.1;
+    c.scale.setScalar(Math.max(.001,u.s*u.hs));
+    c.children.forEach(m=>m.material.opacity=u.op*u.fo);
   });
 
-  // işaretler: nabız
+  // şehirden havalanan polaroidler
+  burst.children.forEach(g=>{
+    const it=g.userData.item; if(!it) return;
+    rollQ.setFromAxisAngle(zAxis,it.roll+Math.sin(t*.8+it.bob)*.03);
+    g.quaternion.copy(camera.quaternion).multiply(rollQ);
+    it.hs+=(((hoveredBurst===it)?1.18:1)-it.hs)*.15;
+    g.scale.setScalar(Math.max(.001,it.s*it.hs));
+  });
+
+  // işaretler
   markers.forEach((m,i)=>{
-    const sel=i===selected, hov=i===hovered, inC=focusC&&C[i].country===focusC;
+    const sel=i===selected, hov=i===hovered, foc=focusSet.has(i), on=inSerie(i);
+    m.f+=((on?1:.25)-m.f)*.1;
     const k=((t*.7+m.phase)%1);
-    m.halo.scale.setScalar(1+k*(sel?3.2:2.2)); m.halo.material.opacity=(1-k)*(sel||hov?1:.7);
-    const cs=sel?2.1:hov?1.7:inC?1.35:1; m.core.scale.setScalar(m.core.scale.x+(cs-m.core.scale.x)*.15);
-    m.core.material.color.set(sel?0xffffff:AMBER);
+    m.halo.scale.setScalar(1+k*(sel?3.2:2.2)); m.halo.material.opacity=(1-k)*(sel||hov?1:.7)*m.f;
+    const cs=(sel?2.1:hov?1.7:foc?1.35:1)*(on?1:.6); m.core.scale.setScalar(m.core.scale.x+(cs-m.core.scale.x)*.15);
+    m.core.material.color.set(sel?0xffffff:AMBER); m.core.material.opacity=m.f; m.spike.material.opacity=.7*m.f;
   });
 
-  // kuyruklu yıldız rotada dolaşır
+  // kuyruklu yıldız
   if(route.length){cometU=(cometU+dt*24)%route.length;const i=Math.floor(cometU);comet.position.copy(route[i]);
     const arr=trailG.attributes.position.array;for(let j=0;j<trailN;j++){const p=route[Math.max(0,i-j*2)];arr[j*3]=p.x;arr[j*3+1]=p.y;arr[j*3+2]=p.z}trailG.attributes.position.needsUpdate=true}
 
-  // hover
-  if(pMoved&&started){pMoved=false;const h=pick(ptr.x,ptr.y);hovered=h&&!h.card?h.ci:-1;hoveredCard=h&&h.card?h.card:null;
-    if(hoveredCard) hovered=hoveredCard.userData.ci; wrap.classList.toggle('hover',!!h)}
+  // üzerine gelme
+  if(pMoved&&started){pMoved=false;const h=pick(ptr.x,ptr.y);
+    hoveredBurst=h&&h.burst?h.item:null; hoveredCard=h&&h.card?h.card:null;
+    hovered=h&&!h.burst&&h.ci!==undefined?h.ci:-1; wrap.classList.toggle('hover',!!h)}
 
-  // etiketler
-  const r=cv.getBoundingClientRect();
-  globe.updateMatrixWorld();
+  // etiketler: yakınlaşınca hepsi görünür
+  const r=cv.getBoundingClientRect(), near=camLen<2.45;
   labs.forEach((el,i)=>{
-    const show=i===hovered||i===selected||(focusC&&C[i].country===focusC);
-    tmpV.copy(markers[i].core.position).applyMatrix4(globe.matrixWorld);
+    const strong=i===hovered||i===selected||focusSet.has(i), show=(strong||near)&&inSerie(i)||i===selected||i===hovered;
     const front=markers[i].n.dot(camDir)>.18;
-    el.classList.toggle('show',!!show&&front);
-    if(show){tmpV.project(camera);el.style.transform=`translate(${(tmpV.x*.5+.5)*r.width+r.left}px,${(-tmpV.y*.5+.5)*r.height+r.top}px)`}
+    el.classList.toggle('show',show&&front&&started);
+    el.classList.toggle('hov',i===hovered||i===selected);
+    el.classList.toggle('mini',!strong);
+    if(show&&front){tmpV.copy(markers[i].core.position).applyMatrix4(globe.matrixWorld).project(camera);el.style.transform=`translate(${(tmpV.x*.5+.5)*r.width+r.left}px,${(-tmpV.y*.5+.5)*r.height+r.top}px)`}
   });
 
   // HUD
-  if(started){const ll=toLatLon(camDir);$('#hudLat').textContent=`${Math.abs(ll.lat).toFixed(2)}° ${ll.lat>=0?'K':'G'}`;$('#hudLon').textContent=`${Math.abs(ll.lon).toFixed(2)}° ${ll.lon>=0?'D':'B'}`}
+  if(started&&(hudT+=dt)>.1){hudT=0;const ll=toLatLon(camDir);
+    $('#hudLat').textContent=`${Math.abs(ll.lat).toFixed(2)}° ${ll.lat>=0?'K':'G'}`;$('#hudLon').textContent=`${Math.abs(ll.lon).toFixed(2)}° ${ll.lon>=0?'D':'B'}`;
+    $('#hudSun').textContent=fmtLL(sun.ll.lat,sun.ll.lon)}
 
   renderer.render(scene,camera);
   requestAnimationFrame(loop);
 }
+globe.updateMatrixWorld();
 requestAnimationFrame(loop);
 
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
@@ -551,11 +767,13 @@ function lbShow(){lbImg.classList.remove('ok');const s=U(set[li],2400),im=new Im
 function openLB(s,i){set=s;li=i;lb.classList.add('open');lbShow()}
 const stp=d=>{li=(li+d+set.length)%set.length;lbShow()};
 $('.p',lb).onclick=()=>stp(-1); $('.n',lb).onclick=()=>stp(1); $('.x',lb).onclick=()=>lb.classList.remove('open');
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
 addEventListener('keydown',e=>{
   if(lb.classList.contains('open')){if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowRight')stp(1);if(e.key==='ArrowLeft')stp(-1);return}
+  if(e.key==='/'){e.preventDefault();if(document.body.classList.contains('panel'))closePanel();q.focus();return}
   if(e.key==='Escape'){stopPlay();closePanel()}
-  if(selected>=0&&e.key==='ArrowRight'){stopPlay();selectCity((selected+1)%C.length)}
-  if(selected>=0&&e.key==='ArrowLeft'){stopPlay();selectCity((selected-1+C.length)%C.length)}
+  if(e.key==='ArrowRight'){stopPlay();selectCity(selected>=0?(selected+1)%C.length:0)}
+  if(e.key==='ArrowLeft'){stopPlay();selectCity(selected>=0?(selected-1+C.length)%C.length:C.length-1)}
 });
 </script>
 </body>
