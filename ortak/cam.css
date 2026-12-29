@@ -1,0 +1,6 @@
+/* Cam: sayfalar yarı saydam; dünya arkada dönmeye ve seriye uçmaya devam eder */
+#sahne{background:linear-gradient(90deg,rgba(4,5,10,.9),rgba(4,5,10,.45));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.seri-kart,.urun,.yazi-satir,.iletisim form{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:18px;padding:16px}
+.seri-kart{transition:transform .7s var(--out),border-color .4s}
+.seri-kart:hover{transform:translateY(-8px);border-color:var(--renk)}
+.seri-kart .ph,.kare .ph{border-radius:12px}

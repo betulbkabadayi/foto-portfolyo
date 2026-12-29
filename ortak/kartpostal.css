@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap');
+/* Kartpostal: uzayda dünya, duraklar ve sayfalar kâğıt */
+.pn,#sahne{--bg:#f3ecdd;--fg:#231e18;--mute:rgba(35,30,24,.58);--line:rgba(35,30,24,.2);--amber:#b84a25;--vurgu:#b84a25;--cizgi:var(--line);color:var(--fg)}
+.pn{top:84px;right:22px;bottom:22px;background:#f3ecdd;border:10px solid #fffdf7;box-shadow:0 30px 60px rgba(0,0,0,.6);backdrop-filter:none;transform:translate(120%,8%) rotate(14deg)}
+body.panel .pn{transform:rotate(-1.2deg)}
+.pn__note,.pn__ph figcaption span{font:500 23px/1.3 'Caveat',cursive;color:#3a3128;opacity:1}
+.pn__cc{display:inline-block;border:2px dashed var(--amber);padding:8px 12px;rotate:-4deg}
+.pn__ph figure{background:#fffdf7;padding:10px 10px 0;box-shadow:0 10px 24px -10px rgba(0,0,0,.45);rotate:calc((var(--k) - 1)*1.8deg);transition:rotate .5s var(--out)}
+.pn__ph figure:hover{rotate:0deg}
+#sahne{background:#f3ecdd;backdrop-filter:none;transform-origin:bottom left}
+body[data-sayfa="ana"] #sahne{rotate:8deg}
+body:not([data-sayfa="ana"]) .ust-menu{--bg:#f3ecdd;color:#231e18}
+.seri-kart,.kare .ph{background:#fffdf7;padding:12px;box-shadow:0 20px 40px -22px rgba(35,30,24,.55)}
+.seri-kart:nth-child(odd),.kare:nth-child(odd) .ph{rotate:-1.2deg}
+.seri-kart:nth-child(even),.kare:nth-child(even) .ph{rotate:1.2deg}
+.seri-kart{transition:rotate .5s var(--out),translate .5s var(--out)}
+.seri-kart:hover{rotate:0deg;translate:0 -8px}
+.kare figcaption p{font:500 28px/1.25 'Caveat',cursive}
+@media(max-width:800px){.pn{top:auto;right:0;left:0;bottom:0;width:100%;border-width:6px}}
+@media(min-width:801px){.pn{padding-top:26px}}
