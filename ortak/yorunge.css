@@ -18,3 +18,11 @@ body[data-sayfa="ana"] #sahne{translate:0 100%;opacity:0;visibility:hidden;trans
 .pn__ph figure figcaption .btn{display:inline-block;width:auto;aspect-ratio:auto;margin-top:8px;padding:6px 14px;font-size:12px;cursor:pointer}
 @media(max-width:800px){.kare,.kare:nth-child(even){grid-template-columns:1fr;gap:14px}.kare:nth-child(even) .ph{order:0}.kare .ph{height:auto;aspect-ratio:4/5}.side{top:74px}}
 @media(min-width:801px){.pn{padding-top:80px}}
+
+/* renk */
+body{background:var(--bg)}
+.bgglow{inset:-20%;background:radial-gradient(circle at 24% 30%,var(--l1),transparent 34%),radial-gradient(circle at 78% 24%,var(--l2),transparent 32%),radial-gradient(circle at 66% 82%,var(--l3),transparent 36%);animation:leke 26s ease-in-out infinite alternate}
+@keyframes leke{to{transform:rotate(14deg) scale(1.12)}}
+.nav,.side h1,.ust-menu{color:var(--fg)}
+.chips button.on{color:var(--bg)}
+#sahne{background:color-mix(in srgb,var(--bg) 86%,transparent)}

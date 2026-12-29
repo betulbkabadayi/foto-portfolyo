@@ -19,3 +19,8 @@ body.sahnede .bgglow{opacity:0}
 .seri-kart:hover .ph{height:56vh;filter:none}
 .seri-kart h2,.seri-kart p{position:absolute;left:24px;bottom:42px;text-shadow:0 2px 14px #000}.seri-kart p{bottom:16px}
 @media(max-width:800px){.dev{display:none}}
+:root{--bg:#3d2394;--fg:#fff7f0;--mute:rgba(255,247,240,.75);--line:rgba(255,247,240,.24);--amber:#ffe45c;--l1:#ff5e8a;--l2:#ff9f45;--l3:#12c4c9}
+.perde{mix-blend-mode:soft-light}
+.perde img{filter:saturate(1.2)}
+.bant{background:var(--bg)}
+.kare figcaption{color:#fff}

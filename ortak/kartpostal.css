@@ -18,3 +18,4 @@ body:not([data-sayfa="ana"]) .ust-menu{--bg:#f3ecdd;color:#231e18}
 .kare figcaption p{font:500 28px/1.25 'Caveat',cursive}
 @media(max-width:800px){.pn{top:auto;right:0;left:0;bottom:0;width:100%;border-width:6px}}
 @media(min-width:801px){.pn{padding-top:26px}}
+:root{--bg:#f1e8d4;--fg:#231f1a;--mute:rgba(35,31,26,.62);--line:rgba(35,31,26,.18);--amber:#c2411c;--l1:#f7b39a;--l2:#a9cbe6;--l3:#f4d98b}

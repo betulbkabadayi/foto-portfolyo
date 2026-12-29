@@ -4,3 +4,6 @@
 .seri-kart{transition:transform .7s var(--out),border-color .4s}
 .seri-kart:hover{transform:translateY(-8px);border-color:var(--renk)}
 .seri-kart .ph,.kare .ph{border-radius:12px}
+:root{--bg:#f6ede8;--fg:#211c40;--mute:rgba(33,28,64,.62);--line:rgba(33,28,64,.16);--amber:#d63f5c;--l1:#ffc2b0;--l2:#c4bdff;--l3:#a8e6d8}
+#sahne{background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 94%,transparent),color-mix(in srgb,var(--bg) 62%,transparent))}
+.seri-kart,.urun,.yazi-satir,.iletisim form{background:rgba(255,255,255,.55)}
